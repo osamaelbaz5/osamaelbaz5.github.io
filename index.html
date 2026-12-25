@@ -12,5 +12,41 @@
 <body>
     <div id="root"></div>
     <script src="./app.js?v=202612251159"></script>
+    <script>
+    (function () {
+        var HREF = "./chat.html";
+        var css = document.createElement("style");
+        css.textContent =
+            ".ls-nav a[data-chat-pill]{background:#e8efff;border-color:#d7e2ff;color:#1d4ed8}" +
+            ".ls-nav a[data-chat-pill]:hover{background:#dde8ff;border-color:#b9c9ea;color:#1533a8}" +
+            ".chat-fab{position:fixed;inset-inline-end:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:none;align-items:center;gap:7px;padding:0 15px;height:46px;border-radius:999px;background:linear-gradient(135deg,#0b1220,#1e1b4b 55%,#1d4ed8);color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 16px 30px -14px #0b1220}" +
+            "@media (max-width:640px){.chat-fab{display:inline-flex}}";
+        document.head.appendChild(css);
+        function pill() {
+            var nav = document.querySelector(".ls-nav");
+            if (!nav || nav.querySelector("[data-chat-pill]")) return;
+            var a = document.createElement("a");
+            a.href = HREF;
+            a.textContent = "تواصل";
+            a.setAttribute("data-chat-pill", "1");
+            nav.appendChild(a);
+        }
+        function fab() {
+            if (document.querySelector(".chat-fab")) return;
+            var a = document.createElement("a");
+            a.className = "chat-fab";
+            a.href = HREF;
+            a.innerHTML = '<span aria-hidden="true">\uD83D\uDCAC</span><span>تواصل</span>';
+            document.body.appendChild(a);
+        }
+        function run() { pill(); fab(); }
+        function boot() {
+            run();
+            try { new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+        else boot();
+    })();
+    </script>
 </body>
 </html>
