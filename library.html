@@ -118,8 +118,9 @@ a{color:inherit;text-decoration:none}
         grid.appendChild(row);
       });
       card.appendChild(grid);
-      var d=t.dialogue;
-      if(d && d.lines && d.lines.length){
+      var dlgs=(t.dialogues&&t.dialogues.length)?t.dialogues:(t.dialogue?[t.dialogue]:[]);
+      dlgs.forEach(function(d){
+        if(!(d && d.lines && d.lines.length)) return;
         var dl=el("div","dlg");
         dl.appendChild(el("h3",null,"حوار: "+(d.title&&d.title.ar?d.title.ar:"")));
         d.lines.forEach(function(ln){
@@ -133,7 +134,7 @@ a{color:inherit;text-decoration:none}
           dl.appendChild(row);
         });
         card.appendChild(dl);
-      }
+      });
       box.appendChild(card);
     });
   }
