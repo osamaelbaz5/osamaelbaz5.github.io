@@ -100,6 +100,7 @@ a{color:inherit;text-decoration:none}
   }
   function renderArea(){
     var box=$("body"); box.innerHTML="";
+    var ar2=$("areas"); if(ar2) ar2.style.display="flex";
     if(!state.area){ box.appendChild(el("p","note","مفيش مجال بالاسم ده لسه.")); return; }
     (state.area.topics||[]).forEach(function(t){
       var card=el("section","topic");
@@ -146,6 +147,7 @@ a{color:inherit;text-decoration:none}
   function renderIndex(){
     var box=$("body");
     box.innerHTML="";
+    var ar=$("areas"); if(ar) ar.style.display="none";
     var areas=(state.index&&state.index.areas)||[];
     var head=el("p","note","كل مجال لوحده: افتح المجال تشوف كلماته وحواراته.");
     box.appendChild(head);
