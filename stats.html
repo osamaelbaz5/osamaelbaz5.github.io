@@ -86,7 +86,9 @@ h2{margin:20px 0 10px;font-size:17px}
     if(k.indexOf("a2")===0) a2++; else a1++;
     lw+=(x.words||[]).length;
     ldlg+=(x.dlg||[]).length;
-    lex+=(Array.isArray(x.ex)?x.ex.length:0);
+    var ex=x.ex||{};
+    if(Array.isArray(ex)){ lex+=ex.length }
+    else { Object.keys(ex).forEach(function(k){ var v=ex[k]; lex+=(Array.isArray(v)?v.length:0) }) }
     lhw+=(Array.isArray(x.hw)?x.hw.length:0);
   });
   // units / tests
