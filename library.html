@@ -149,7 +149,7 @@ a{color:inherit;text-decoration:none}
     }).catch(function(){ state.area=null; renderAreas(); renderArea(); });
   }
   function boot(){
-    fetch("./vocab/index.json?v=1",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    fetch("./vocab/index.json?v=2",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
       state.index=j; var slug=areaFromHash(); loadArea(slug);
     }).catch(function(){
       $("body").innerHTML='<p class="note">مكتبة الكلمات لسه بتتنزّل.</p>';
