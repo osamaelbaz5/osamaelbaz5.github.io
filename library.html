@@ -69,12 +69,38 @@ a{color:inherit;text-decoration:none}
 <script>
 (function(){
   var state={index:null, area:null};
-  var AREA_COLORS=[{bg:"#e8efff",fg:"#1d4ed8",line:"#c7d8ff"},{bg:"#fff2e0",fg:"#b45309",line:"#fcd9a8"},{bg:"#f4e9ff",fg:"#7c3aed",line:"#e0cdfb"},{bg:"#e4f7f2",fg:"#0f766e",line:"#bde9df"},{bg:"#ffe9ee",fg:"#be123c",line:"#fbc6d3"},{bg:"#e8f8ec",fg:"#15803d",line:"#c2e8cd"}];
+  var AREA_PALETTE=[
+    {bg:"#e8efff",fg:"#1d4ed8",line:"#c7d8ff"},
+    {bg:"#fff2e0",fg:"#b45309",line:"#fcd9a8"},
+    {bg:"#f4e9ff",fg:"#7c3aed",line:"#e0cdfb"},
+    {bg:"#e4f7f2",fg:"#0f766e",line:"#bde9df"},
+    {bg:"#ffe9ee",fg:"#be123c",line:"#fbc6d3"},
+    {bg:"#e8f8ec",fg:"#15803d",line:"#c2e8cd"},
+    {bg:"#eaebff",fg:"#4338ca",line:"#c9cbfb"},
+    {bg:"#ffede2",fg:"#c2410c",line:"#fbc9ae"},
+    {bg:"#e3f6fb",fg:"#0e7490",line:"#b8e6f2"},
+    {bg:"#ffe8f1",fg:"#be185d",line:"#fbc4d9"},
+    {bg:"#f0f8e0",fg:"#4d7c0f",line:"#d6eab4"},
+    {bg:"#f1e9ff",fg:"#6d28d9",line:"#dcc7fb"},
+    {bg:"#f9eee2",fg:"#92400e",line:"#ecd3b4"},
+    {bg:"#eef2f7",fg:"#334155",line:"#d3dbe6"},
+    {bg:"#fbe9fe",fg:"#a21caf",line:"#f3c4fa"},
+    {bg:"#e3f7ef",fg:"#047857",line:"#b7e7d5"},
+    {bg:"#ffe9e9",fg:"#b91c1c",line:"#fbc4c4"},
+    {bg:"#e4f3fd",fg:"#0369a1",line:"#bcdff6"},
+    {bg:"#fdf6dc",fg:"#854d0e",line:"#f0e2a8"},
+    {bg:"#e6ebfa",fg:"#1e3a8a",line:"#c2cef0"}
+  ];
+  var AREA_FIXED={home:0,essen:1,kleidung:2,verkehr:3,arbeit:4,einkaufen:5,gesundheit:6,restaurant:7,bank:8,post:9,behoerden:10,schule:11,notfall:12,telefon:13,zeit:14,familie:15,freizeit:16,reisen:17,bewerbung:18,wohnung:19};
   function areaColor(slug){
-    var list=(state.index&&state.index.areas)||[]; var i=-1;
-    for(var k=0;k<list.length;k++){ if(list[k].slug===slug){ i=k; break } }
-    if(i<0) i=0;
-    return AREA_COLORS[i%AREA_COLORS.length];
+    if(Object.prototype.hasOwnProperty.call(AREA_FIXED,slug)) return AREA_PALETTE[AREA_FIXED[slug]];
+    var h=0, s=String(slug||"");
+    for(var k=0;k<s.length;k++){ h=(h*31+s.charCodeAt(k))%100003 }
+    var used={};
+    for(var key in AREA_FIXED){ if(Object.prototype.hasOwnProperty.call(AREA_FIXED,key)) used[AREA_FIXED[key]]=1 }
+    var free=[]; for(var i=0;i<AREA_PALETTE.length;i++){ if(!used[i]) free.push(i) }
+    if(!free.length) return AREA_PALETTE[h%AREA_PALETTE.length];
+    return AREA_PALETTE[free[h%free.length]];
   }
   function $(id){return document.getElementById(id)}
   function el(tag, cls, txt){var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e;}
