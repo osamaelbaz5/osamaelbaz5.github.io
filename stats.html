@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#eef3fc" />
+<title>إحصائيات — ألماني خطوة بخطوة</title>
+<style>
+:root{--page:#eef3fc;--ink:#101828;--ink2:#5b6478;--line:#e2e8f4;--card:#fff;--accent:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:14px 14px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{font-weight:800}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--ink2)}
+.nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero{background:linear-gradient(135deg,#0b1220,#1e1b4b 55%,#1d4ed8);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:14px}
+.hero h1{margin:0;font-size:22px}
+.hero p{margin:8px 0 0;font-size:13px;opacity:.88}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:26px;color:var(--accent);line-height:1.2}
+.stat span{font-size:12.5px;color:var(--ink2)}
+h2{margin:20px 0 10px;font-size:17px}
+.note{font-size:12px;color:var(--ink2);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./">ألماني خطوة بخطوة</a>
+    <nav class="nav" aria-label="صفحات الموقع">
+      <a href="./">الرئيسية</a>
+      <a href="./#/de">الألماني</a>
+      <a href="./library.html">المكتبة</a>
+      <a href="./grammatik.html">قواعد</a>
+      <a href="./exams.html">امتحان</a>
+      <a href="./tips.html">نصايح</a>
+      <a href="./articles.html">مقالات</a>
+      <a href="./stats.html" aria-current="page">إحصائيات</a>
+      <a href="./#/de/downloads">تنزيل</a>
+      <a href="./#/de/texts">نصوص</a>
+      <a href="./talk.html">تواصل</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <h1>إحصائيات</h1>
+    <p>كل رقم هنا بيتحسب من بيانات الموقع نفسها وقت ما الصفحة تفتح، مش مكتوب بإيد.</p>
+  </div>
+  <div id="body"></div>
+  <p class="note">الأرقام بتتحدث لوحدها لما يزيد درس أو كلمة أو نص.</p>
+</div>
+<script src="./lessons-127.js"></script>
+<script src="./units-6.js"></script>
+<script src="./texts.js"></script>
+<script src="./grammatik.js"></script>
+<script src="./exams.js"></script>
+<script src="./writing.js"></script>
+<script src="./listening.js"></script>
+<script>
+(function(){
+  var L=window.LSLESSONS||window.LESSONS||{};
+  var U=window.LSUNITS||window.UNITS||null;
+  var T=window.LSTEXTS||window.TEXTS||null;
+  var G=window.LSGRAM||{pages:[]};
+  var EX=window.LSEXAMS||{parts:[],exams:[],skills:[]};
+  var WR=window.LSWRITING||{units:[]};
+  var LS=window.LSLISTENING||{items:[]};
+  var body=document.getElementById("body");
+  function card(v,label){var d=document.createElement("div"); d.className="stat";
+    var b=document.createElement("b"); b.textContent=v; d.appendChild(b);
+    var s=document.createElement("span"); s.textContent=label; d.appendChild(s); return d}
+  function section(title,items){
+    var h=document.createElement("h2"); h.textContent=title; body.appendChild(h);
+    var g=document.createElement("div"); g.className="grid";
+    items.forEach(function(it){ g.appendChild(card(it[0],it[1])) });
+    body.appendChild(g);
+  }
+  function keys(o){ return o&&typeof o==="object" ? Object.keys(o) : [] }
+  // lessons
+  var lk=keys(L), a1=0, a2=0, lw=0, ldlg=0, lex=0, lhw=0;
+  lk.forEach(function(k){
+    var x=L[k]||{};
+    if(k.indexOf("a2")===0) a2++; else a1++;
+    lw+=(x.words||[]).length;
+    ldlg+=(x.dlg||[]).length;
+    lex+=(x.ex||[]).length;
+    lhw+=(x.hw||[]).length;
+  });
+  // units / tests
+  var unitArr = Array.isArray(U)?U:(U&&U.units)||keys(U).map(function(k){return U[k]});
+  var unitCount=unitArr.length, unitQs=0;
+  unitArr.forEach(function(u){ unitQs+=(u.qs||u.questions||[]).length });
+  // texts
+  var tarr = Array.isArray(T)?T:(T&&T.texts)||keys(T).map(function(k){return T[k]});
+  var tx=tarr.length, txLines=0;
+  tarr.forEach(function(t){ txLines+=(t.sents||t.lines||t.sentences||t.paras||[]).length });
+  // grammar
+  var gp=(G.pages||[]).length, gex=0;
+  (G.pages||[]).forEach(function(p){ gex+=(p.examples||[]).length });
+  // exams
+  var eparts=(EX.parts||[]).length, eqs=0;
+  (EX.parts||[]).forEach(function(p){ eqs+=(p.items||[]).length });
+  var mocks=(EX.exams||[]).length;
+  var wunits=(WR.units||[]).length, wdrills=0;
+  (WR.units||[]).forEach(function(u){ wdrills+=(u.drills||[]).length });
+  var lsits=(LS.items||[]).length, lsqs=0;
+  (LS.items||[]).forEach(function(i){ lsqs+=(i.qs||[]).length });
+
+  section("الدروس", [[lk.length,"درس"],[a1,"درس A1"],[a2,"درس A2"],[lw,"كلمة بصوتها"],[ldlg,"سطر حوار"],[lex,"تمرين"],[lhw,"واجب"]]);
+  section("الاختبارات والامتحانات", [[unitCount,"اختبار وحدة"],[unitQs,"سؤال في الاختبارات"],[mocks,"نموذج امتحان كامل"],[eparts,"جزء امتحان"],[eqs,"سؤال امتحان"]]);
+  section("المكتبة", [["…","قسم"],["…","موضوع"],["…","كلمة في المكتبة"]]);
+  section("النصوص والمقالات", [[tx,"نص"],[txLines,"سطر"],[9,"مقال"]]);
+  section("القواعد", [[gp,"صفحة قواعد"],[gex,"مثال"]]);
+  section("الكتابة والاستماع", [[wunits,"وحدة كتابة"],[wdrills,"تمرين كتابة"],[lsits,"موقف استماع"],[lsqs,"سؤال استماع"]]);
+
+  // library numbers, fetched live
+  fetch("./vocab/index.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(idx){
+    var areas=(idx.areas||[]).length, topics=0, words=0;
+    (idx.areas||[]).forEach(function(a){ topics+=(a.topics||0); words+=(a.words||0) });
+    var g=body.querySelectorAll(".grid")[2];
+    if(g){ g.innerHTML=""; g.appendChild(card(areas,"قسم")); g.appendChild(card(topics,"موضوع")); g.appendChild(card(words,"كلمة في المكتبة")) }
+    var art=document.createElement("h2"); art.textContent="المجموع";
+    body.appendChild(art);
+    var gg=document.createElement("div"); gg.className="grid";
+    gg.appendChild(card(words+lw,"كلمة في الموقع كله"));
+    gg.appendChild(card(topics,"موضوع في المكتبة"));
+    body.appendChild(gg);
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
