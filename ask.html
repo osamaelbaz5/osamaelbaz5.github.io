@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#eef3fc" />
+<meta name="description" content="ساحة المتعلمين — اتكلم مع اللي بيتعلموا لغات، كتابة ورسايل صوتية." />
+<title>ساحة المتعلمين — موقع اللغات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%92%AC%3C/text%3E%3C/svg%3E" />
+<style>
+:root{--page:#eef3fc;--ink:#101828;--ink2:#5b6478;--line:#e2e8f4;--card:#fff;--accent:#1d4ed8;--accent-soft:#e8efff;--shadow:0 14px 30px -18px rgb(16 24 40/.45)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.chat-app{max-width:760px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.ls-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 10px;flex-wrap:wrap}
+.ls-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.ls-brand-mark{display:inline-flex;gap:3px}
+.ls-brand-dot{width:11px;height:20px;border-radius:5px;display:block}
+.ls-brand-dot-1{background:linear-gradient(180deg,#0b1220,#1e1b4b)}
+.ls-brand-dot-2{background:linear-gradient(180deg,#1d4ed8,#38bdf8)}
+.ls-brand-name{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.ls-nav{display:flex;gap:6px;flex-wrap:wrap}
+.ls-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2);font-size:12.5px;font-weight:700;text-decoration:none}
+.ls-nav a:hover{color:var(--ink);border-color:#c9d5ea}
+.ls-nav a[aria-current=page]{background:linear-gradient(135deg,#0b1220,#1e1b4b 60%,#1d4ed8);border-color:transparent;color:#fff;box-shadow:0 8px 18px -10px #1d4ed8e6}
+.chat-card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,#f7f9fe)}
+.chat-head-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.chat-title{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.chat-sub{font-size:11.5px;color:var(--ink2)}
+.chat-me{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.chat-status{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink2);font-weight:700}
+.chat-status i{width:7px;height:7px;border-radius:50%;background:#cbd5e1;display:block}
+.chat-status.on i{background:#16a34a}
+.chat-status.off i{background:#f59e0b}
+.chat-me button{border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:11.5px;font-weight:700;padding:6px 9px;border-radius:999px;cursor:pointer}
+.chat-messages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px;display:flex;flex-direction:column;gap:9px;background:#fbfcff}
+.chat-empty{margin:auto;text-align:center;color:var(--ink2);font-size:13px;line-height:1.9;padding:18px}
+.chat-empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.day{align-self:center;font-size:11px;font-weight:800;color:#8b97ae;background:#eef2fb;border:1px solid var(--line);padding:3px 10px;border-radius:999px;margin:4px 0}
+.msg{display:flex;flex-direction:column;gap:3px;max-width:85%}
+.msg.own{align-self:flex-end;align-items:flex-end}
+.msg.other{align-self:flex-start;align-items:flex-start}
+.who{font-size:11px;font-weight:800;color:#6d28d9;padding:0 6px}
+.bubble{padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.own .bubble{background:linear-gradient(135deg,#0b1220,#1e1b4b 55%,#1d4ed8);color:#fff;border-bottom-left-radius:5px}
+.other .bubble{background:#fff;border:1px solid var(--line);color:var(--ink);border-bottom-right-radius:5px;box-shadow:0 6px 14px -12px rgb(16 24 40/.5)}
+.time{font-size:10.5px;color:#93a0b8;padding:0 6px}
+.voice{display:flex;flex-direction:column;gap:6px;min-width:200px}
+.voice audio{width:100%;height:34px;display:block}
+.voice-tag{font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;opacity:.9}
+.msg.own .voice-tag{color:#dbe6ff}
+.msg.other .voice-tag{color:var(--ink2)}
+.chat-composer{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.chat-composer textarea{flex:1;resize:none;min-height:44px;max-height:120px;padding:11px 14px;border-radius:15px;border:1px solid var(--line);background:#f5f8ff;font:inherit;font-size:15px;line-height:1.4;color:var(--ink)}
+.chat-composer textarea:focus{outline:none;border-color:#b9c9ea;background:#fff}
+.chat-composer textarea::placeholder{color:#9aa6bd}
+.btn{border:0;font:inherit;cursor:pointer;border-radius:15px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-send{min-width:64px;padding:0 16px;font-size:14px;color:#fff;background:linear-gradient(135deg,#0b1220,#1e1b4b 55%,#1d4ed8);box-shadow:0 10px 20px -14px #1d4ed8}
+.btn-mic{width:44px;padding:0;font-size:18px;color:var(--accent);background:var(--accent-soft);border:1px solid #d7e2ff}
+.chat-rec{display:flex;align-items:center;gap:9px;padding:10px 12px;border-top:1px solid #fde2e4;background:#fff5f6}
+.chat-rec[hidden]{display:none}
+.rec-dot{width:10px;height:10px;border-radius:50%;background:#e11d48;animation:pulse 1s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.rec-time{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:#9f1239;min-width:42px}
+.rec-hint{flex:1;font-size:11.5px;color:#9f1239}
+.rec-btn{border:1px solid #fecdd3;background:#fff;color:#9f1239;font:inherit;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:12px;cursor:pointer}
+.rec-btn.send{background:#9f1239;color:#fff;border-color:#9f1239}
+.chat-note{margin:0;padding:8px 14px 10px;font-size:11px;line-height:1.65;color:#93a0b8;background:#fff;border-top:1px dashed var(--line)}
+.name-modal{position:fixed;inset:0;background:rgb(11 18 32/.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.name-modal[hidden]{display:none}
+.name-box{background:#fff;border-radius:20px;padding:20px;max-width:340px;width:100%;box-shadow:0 30px 60px -30px rgb(11 18 32/.6)}
+.name-box h2{margin:0 0 6px;font-size:17px}
+.name-box p{margin:0 0 14px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.name-box input{width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:#f5f8ff;font:inherit;font-size:15px}
+.name-box input:focus{outline:none;border-color:#b9c9ea;background:#fff}
+.name-box .row{display:flex;gap:8px;margin-top:12px}
+.name-box .row .btn{flex:1;font-size:14px}
+.name-box .row .primary{color:#fff;background:linear-gradient(135deg,#0b1220,#1e1b4b 55%,#1d4ed8)}
+.name-box .row .ghost{background:#f2f5fc;color:var(--ink2);border:1px solid var(--line)}
+.toast{position:fixed;inset-inline:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:60}
+.toast span{background:#0b1220;color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 16px 30px -18px #0b1220;opacity:0;transform:translateY(8px);transition:.2s}
+.toast.show span{opacity:1;transform:none}
+.edited{opacity:.85}
+.msg-act{border:0;background:transparent;padding:4px 6px;margin:0 0 0 2px;font-size:13px;line-height:1;cursor:pointer;opacity:.6;vertical-align:middle;min-width:30px;min-height:26px;border-radius:8px}
+.msg-act:hover{opacity:1;background:#eef2fb}
+.edit-input{width:100%;min-width:180px;resize:vertical;border:0;border-radius:10px;padding:7px 9px;font:inherit;font-size:14.5px;line-height:1.5;background:rgb(255 255 255/.16);color:inherit}
+.own .edit-input{background:rgb(255 255 255/.18);color:#fff}
+.edit-row{display:flex;gap:6px;margin-top:7px}
+.edit-btn{border:0;border-radius:10px;padding:6px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;background:rgb(255 255 255/.22);color:inherit}
+.edit-btn.save{background:#fff;color:#1533a8}
+.edit-btn.danger{background:#e11d48;color:#fff}
+.time .edit-btn{font-size:11.5px;padding:4px 9px;background:#eef2fb;color:#5b6478;border:1px solid #e2e8f4}
+.time .edit-btn.danger{background:#e11d48;color:#fff;border-color:#e11d48}
+.time{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+
+/* ---- اسأل المساعد ---- */
+.qa-card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px 14px 12px;margin:0 0 10px}
+.qa-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qa-title{font-size:16px;font-weight:800}
+.qa-sub{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.qa-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.qa-status i{width:8px;height:8px;border-radius:50%;background:#c3cad8;display:block}
+.qa-status.on i{background:#16a34a}
+.qa-form{display:flex;gap:8px;align-items:flex-end}
+.qa-form textarea{flex:1;min-height:52px;max-height:160px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;color:var(--ink);background:#fbfdff}
+.qa-form textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.qa-send{border:0;border-radius:14px;padding:12px 16px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.qa-send[disabled]{opacity:.55;cursor:default}
+.qa-msg{font-size:12.5px;margin:8px 2px 0;color:var(--ink2)}
+.qa-msg.ok{color:#15803d}
+.qa-msg.err{color:#b42318}
+.qa-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.qa-item{border:1px solid var(--line);border-radius:14px;padding:9px 11px;background:#fbfdff}
+.qa-q{font-weight:700;font-size:13.5px}
+.qa-a{font-size:13.5px;margin-top:5px;white-space:pre-wrap;line-height:1.6}
+.qa-time{font-size:11px;color:var(--ink2);margin-top:6px}
+.qa-note{font-size:11.5px;color:var(--ink2);margin:10px 2px 0;line-height:1.6}
+
+</style>
+</head>
+<body>
+<div class="chat-app">
+  <header class="ls-top">
+    <a class="ls-brand" href="./">
+      <span class="ls-brand-mark" aria-hidden="true"><span class="ls-brand-dot ls-brand-dot-1"></span><span class="ls-brand-dot ls-brand-dot-2"></span></span>
+      <span class="ls-brand-name">موقع اللغات</span>
+    </a>
+    <nav class="ls-nav" aria-label="صفحات الموقع">
+      <a href="./">الرئيسية</a>
+      <a href="./#/de">الألماني</a>
+      <a href="./#/en">الإنجليزي</a>
+      <a href="./chat.html" aria-current="page">تواصل</a>
+    </nav>
+  </header>
+
+  <section class="qa-card" aria-label="اسأل المساعد">
+    <div class="qa-head">
+      <div>
+        <div class="qa-title">اسأل المساعد</div>
+        <div class="qa-sub">اكتب سؤالك، والرد هيظهر تحت في نفس المكان.</div>
+      </div>
+      <span class="qa-status" id="qaStatus"><i></i><span id="qaStatusText">بيتصل…</span></span>
+    </div>
+    <form class="qa-form" id="qaForm" autocomplete="off">
+      <textarea id="qaInput" rows="2" placeholder="اكتب سؤالك…" aria-label="اكتب سؤالك"></textarea>
+      <button class="qa-send" id="qaSend" type="submit">ابعت السؤال</button>
+    </form>
+    <p class="qa-msg" id="qaMsg" hidden></p>
+    <div class="qa-list" id="qaList" hidden></div>
+    <p class="qa-note">السؤال بيوصل للمساعد على طول، والرد بيظهر هنا أول ما يرد — الصفحة عامة، فمتكتبش فيها حاجة خاصة.</p>
+  </section>
+
+  <main class="chat-card">
+    <div class="chat-head">
+      <div class="chat-head-main">
+        <div class="chat-title">ساحة المتعلمين</div>
+        <div class="chat-sub">اتكلم واتعلم مع اللي بيتعلموا زيك — كتابة وصوت</div>
+      </div>
+      <div class="chat-me">
+        <span class="chat-status" id="status"><i></i><span id="statusText">بيتصل…</span></span>
+        <button id="nameBtn" type="button">الاسم</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="messages">
+      <div class="chat-empty" id="empty">
+        <b>مفيش رسايل لسه</b>
+        ابدأ انت — سلّم على اللي بيتعلموا زيك،<br />واسأل أي سؤال في اللغة.
+      </div>
+    </div>
+
+    <form class="chat-composer" id="composer" autocomplete="off">
+      <textarea id="input" rows="1" placeholder="اكتب رسالة…" enterkeyhint="send" aria-label="اكتب رسالة"></textarea>
+      <button class="btn btn-mic" id="mic" type="button" aria-label="سجّل رسالة صوتية" title="رسالة صوتية">🎤</button>
+      <button class="btn btn-send" id="send" type="submit" aria-label="إرسال" disabled>إرسال</button>
+    </form>
+
+    <div class="chat-rec" id="rec" hidden>
+      <span class="rec-dot"></span>
+      <span class="rec-time" id="recTime">0:00</span>
+      <span class="rec-hint">بنسجل صوتك…</span>
+      <button class="rec-btn" id="recCancel" type="button">إلغاء</button>
+      <button class="rec-btn send" id="recSend" type="button">إرسال</button>
+    </div>
+
+    <p class="chat-note">الساحة عامة — أي حد بيفتح الموقع بيشوف الرسايل. رسايلك محفوظة على جهازك كمان.</p>
+  </main>
+</div>
+
+<div class="name-modal" id="nameModal" hidden>
+  <div class="name-box">
+    <h2>اسمك إيه؟</h2>
+    <p>الاسم ده اللي هيظهر جنب رسايلك في الساحة. تقدر تغيره في أي وقت.</p>
+    <input id="nameInput" type="text" maxlength="24" placeholder="مثال: أسامة" aria-label="اسمك" />
+    <div class="row">
+      <button class="btn primary" id="nameSave" type="button">يلا</button>
+      <button class="btn ghost" id="nameSkip" type="button">أشوف بس</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span></span></div>
+<script>
+(function(){
+  "use strict";
+  var ROOT = "osamaelbaz5/lang/v1/lounge";
+  var T_MSG = ROOT + "/m/";
+  var T_AUD = ROOT + "/a/";
+  var BROKERS = ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
+  var CDN = "https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js";
+  var MAX_TEXT = 900, MAX_SEC = 60;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var elMsg = $("messages"), elInput = $("input"), elRec = $("rec"), elRecTime = $("recTime");
+  var st = { cid: "", name: "", msgs: {}, rendered: {}, clients: [], online: 0, audioReq: {}, lastSend: 0, empty: null };
+
+  /* ---------------- local archive ---------------- */
+  var DB = null, dbReady = null;
+  function openDB(){
+    if (dbReady) return dbReady;
+    dbReady = new Promise(function(res){
+      try{
+        var rq = indexedDB.open("ls-chat", 1);
+        rq.onupgradeneeded = function(){ if (!rq.result.objectStoreNames.contains("msgs")) rq.result.createObjectStore("msgs", { keyPath: "id" }); };
+        rq.onsuccess = function(){ DB = rq.result; res(DB); };
+        rq.onerror = function(){ res(null); };
+      }catch(e){ res(null); }
+    });
+    return dbReady;
+  }
+  function dbPut(rec){
+    if (!DB) return;
+    try{ DB.transaction("msgs","readwrite").objectStore("msgs").put(rec); }catch(e){}
+  }
+  function dbDel(id){
+    if (!DB) return;
+    try{ DB.transaction("msgs","readwrite").objectStore("msgs").delete(id); }catch(e){}
+  }
+  function dbAll(){
+    return openDB().then(function(db){
+      if (!db) return [];
+      return new Promise(function(res){
+        try{
+          var rq = db.transaction("msgs","readonly").objectStore("msgs").getAll();
+          rq.onsuccess = function(){ res(rq.result || []); };
+          rq.onerror = function(){ res([]); };
+        }catch(e){ res([]); }
+      });
+    });
+  }
+
+  /* ---------------- helpers ---------------- */
+  function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function hhmm(ts){ try{ return new Date(ts).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); }catch(e){ return ""; } }
+  function dayKey(ts){ var d = new Date(ts); return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function dayLabel(ts){
+    var k = dayKey(ts);
+    if (k === dayKey(Date.now())) return "النهارده";
+    if (k === dayKey(Date.now() - 86400000)) return "امبارح";
+    try{ return new Date(ts).toLocaleDateString("ar-EG", { day: "numeric", month: "long" }); }catch(e){ return k; }
+  }
+  function mmss(s){ s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ":" + pad(s%60); }
+  function toast(msg){
+    var t = $("toast"); t.firstChild.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+  function nearBottom(){ return elMsg.scrollHeight - elMsg.scrollTop - elMsg.clientHeight < 140; }
+  function toBottom(){ elMsg.scrollTop = elMsg.scrollHeight; }
+  function connected(){ return st.clients.some(function(c){ return c.connected; }); }
+
+  /* ---------------- rendering ---------------- */
+  function voiceEl(m){
+    var box = document.createElement("div"); box.className = "voice"; box.dataset.voice = m.id;
+    var tag = document.createElement("div"); tag.className = "voice-tag";
+    tag.textContent = "🎙️ رسالة صوتية" + (m.d ? " · " + mmss(m.d) : "");
+    box.appendChild(tag);
+    if (m.blob){
+      var au = document.createElement("audio");
+      au.controls = true; au.preload = "metadata"; au.src = URL.createObjectURL(m.blob);
+      au.addEventListener("error", function(){
+        var p = document.createElement("div");
+        p.className = "voice-tag";
+        p.textContent = "الصوت مش بيتشغل على المتصفح ده — جرّب من كروم";
+        if (au.parentNode) au.parentNode.replaceChild(p, au);
+      });
+      box.appendChild(au);
+    } else {
+      var p = document.createElement("div");
+      p.className = "voice-tag"; p.dataset.pending = "1"; p.textContent = "بيحمّل الصوت…";
+      box.appendChild(p);
+    }
+    return box;
+  }
+  function actBtn(id, act, icon, label){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "msg-act"; b.dataset.act = act;
+    b.setAttribute("aria-label", label); b.title = label;
+    b.textContent = icon;
+    return b;
+  }
+  function msgEl(m){
+    var own = (m.c && st.cid) ? (m.c === st.cid) : (!!st.name && m.n === st.name);
+    var mine = !!(m.c && st.cid && m.c === st.cid);
+    var wrap = document.createElement("div");
+    wrap.className = "msg " + (own ? "own" : "other");
+    wrap.dataset.id = m.id; wrap.dataset.ts = m.ts;
+    if (!own && m.n){
+      var who = document.createElement("div"); who.className = "who"; who.textContent = m.n; wrap.appendChild(who);
+    }
+    var bub = document.createElement("div"); bub.className = "bubble";
+    if (m.k === "voice") bub.appendChild(voiceEl(m));
+    else bub.textContent = m.t || "";
+    wrap.appendChild(bub);
+    var tm = document.createElement("div"); tm.className = "time";
+    var stamp = document.createElement("span"); stamp.textContent = hhmm(m.ts); tm.appendChild(stamp);
+    if (m.ed){ var ed = document.createElement("span"); ed.className = "edited"; ed.textContent = "\u00b7 \u0627\u062a\u0639\u062f\u0644\u062a"; tm.appendChild(ed); }
+    if (mine){
+      if (m.k === "text") tm.appendChild(actBtn(m.id, "edit", "\u270F\uFE0F", "\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u0631\u0633\u0627\u0644\u0629"));
+      tm.appendChild(actBtn(m.id, "del", "\uD83D\uDDD1\uFE0F", "\u062d\u0630\u0641 \u0627\u0644\u0631\u0633\u0627\u0644\u0629"));
+    }
+    wrap.appendChild(tm);
+    return wrap;
+  }
+  function renderNode(m){
+    var node = elMsg.querySelector('.msg[data-id="' + m.id + '"]');
+    if (!node) { place(m); return; }
+    if (node.querySelector('.bubble[data-editing]')) return;
+    node.parentNode.replaceChild(msgEl(m), node);
+    normalizeDays();
+  }
+  function removeLocal(id){
+    var node = elMsg.querySelector('.msg[data-id="' + id + '"]');
+    if (node) node.remove();
+    delete st.msgs[id]; delete st.rendered[id];
+    dbDel(id);
+    normalizeDays();
+    if (!elMsg.querySelector(".msg") && st.empty) st.empty.style.display = "";
+  }
+  function startEdit(id){
+    var m = st.msgs[id];
+    if (!m || m.k !== "text") return;
+    var node = elMsg.querySelector('.msg[data-id="' + id + '"]');
+    if (!node) return;
+    var bub = node.querySelector(".bubble");
+    if (!bub || bub.dataset.editing) return;
+    bub.dataset.editing = "1";
+    bub.textContent = "";
+    var ta = document.createElement("textarea");
+    ta.className = "edit-input"; ta.rows = 2; ta.value = m.t;
+    var row = document.createElement("div"); row.className = "edit-row";
+    var save = document.createElement("button"); save.type = "button"; save.className = "edit-btn save"; save.textContent = "\u062d\u0641\u0638";
+    var cancel = document.createElement("button"); cancel.type = "button"; cancel.className = "edit-btn"; cancel.textContent = "\u0625\u0644\u063a\u0627\u0621";
+    row.appendChild(save); row.appendChild(cancel);
+    bub.appendChild(ta); bub.appendChild(row);
+    try{ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }catch(e){}
+    cancel.addEventListener("click", function(){ delete bub.dataset.editing; renderNode(m); });
+    save.addEventListener("click", function(){
+      var v = (ta.value || "").trim();
+      if (!v){ toast("\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0641\u0627\u0636\u064a\u0629"); return; }
+      if (v === m.t){ renderNode(m); return; }
+      if (!connected()){ toast("\u0645\u0641\u064a\u0634 \u0627\u062a\u0635\u0627\u0644 \u2014 \u0627\u0644\u062a\u0639\u062f\u064a\u0644 \u0645\u0634 \u0647\u064a\u062a\u062d\u0641\u0638"); return; }
+      m.t = v.slice(0, MAX_TEXT);
+      m.ed = Date.now();
+      dbPut(snap(m));
+      delete bub.dataset.editing;
+      renderNode(m);
+      publish(T_MSG + m.id, JSON.stringify({ v: 1, id: m.id, ts: m.ts, n: m.n, k: m.k, t: m.t, c: m.c, ed: m.ed }));
+      toast("\u0627\u062a\u0639\u062f\u0644\u062a \u0639\u0646\u062f \u0627\u0644\u0643\u0644");
+    });
+  }
+  function askDelete(id){
+    var m = st.msgs[id];
+    if (!m) return;
+    var node = elMsg.querySelector('.msg[data-id="' + id + '"]');
+    if (!node) return;
+    var tm = node.querySelector(".time");
+    if (!tm || tm.dataset.confirm) return;
+    tm.dataset.confirm = "1";
+    tm.textContent = "";
+    var q = document.createElement("span"); q.textContent = "\u0627\u0645\u0633\u062d \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0644\u0644\u0643\u0644\u061f"; tm.appendChild(q);
+    var yes = document.createElement("button"); yes.type = "button"; yes.className = "edit-btn danger"; yes.textContent = "\u0627\u0645\u0633\u062d"; tm.appendChild(yes);
+    var no = document.createElement("button"); no.type = "button"; no.className = "edit-btn"; no.textContent = "\u0644\u0623"; tm.appendChild(no);
+    no.addEventListener("click", function(){ renderNode(m); });
+    yes.addEventListener("click", function(){
+      if (!connected()){ toast("\u0645\u0641\u064a\u0634 \u0627\u062a\u0635\u0627\u0644 \u2014 \u0627\u0644\u0645\u0633\u062d \u0645\u0634 \u0647\u064a\u062a\u0646\u0641\u0630"); return; }
+      publish(T_MSG + id, "");
+      if (m.k === "voice") publish(T_AUD + id, "");
+      removeLocal(id);
+      toast("\u0627\u062a\u0645\u0633\u062d\u062a \u0639\u0646\u062f \u0627\u0644\u0643\u0644");
+    });
+  }
+  function normalizeDays(){
+    var days = elMsg.querySelectorAll(".day");
+    for (var i = 0; i < days.length; i++) days[i].remove();
+    var prev = null, kids = elMsg.querySelectorAll(".msg");
+    for (var j = 0; j < kids.length; j++){
+      var k = dayKey(Number(kids[j].dataset.ts));
+      if (k !== prev){
+        var d = document.createElement("div");
+        d.className = "day"; d.dataset.day = k; d.textContent = dayLabel(Number(kids[j].dataset.ts));
+        elMsg.insertBefore(d, kids[j]);
+        prev = k;
+      }
+    }
+  }
+  function place(m){
+    if (st.rendered[m.id]) return;
+    st.rendered[m.id] = true;
+    var node = msgEl(m);
+    var kids = elMsg.querySelectorAll(".msg"), before = null;
+    for (var i = 0; i < kids.length; i++){
+      if (Number(kids[i].dataset.ts) > m.ts){ before = kids[i]; break; }
+    }
+    if (before) elMsg.insertBefore(node, before); else elMsg.appendChild(node);
+    normalizeDays();
+    if (st.empty) st.empty.style.display = "none";
+  }
+  function refreshVoice(id){
+    var m = st.msgs[id]; if (!m) return;
+    var box = elMsg.querySelector('[data-voice="' + id + '"]');
+    if (!box) return;
+    box.parentNode.replaceChild(voiceEl(m), box);
+  }
+  function markAudioMissing(id){
+    var box = elMsg.querySelector('[data-voice="' + id + '"]');
+    if (!box) return;
+    var p = box.querySelector('[data-pending]');
+    if (p) p.textContent = "الصوت مش متاح دلوقتي";
+  }
+
+  /* ---------------- transport ---------------- */
+  var CDNS = ["https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js",
+              "https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"];
+  function loadLib(){
+    if (window.mqtt) return Promise.resolve(true);
+    function one(i){
+      return new Promise(function(res){
+        if (i >= CDNS.length) return res(false);
+        var s = document.createElement("script");
+        s.src = CDNS[i]; s.async = true;
+        s.onload = function(){ res(!!window.mqtt); };
+        s.onerror = function(){ res(false); };
+        document.head.appendChild(s);
+        setTimeout(function(){ res(!!window.mqtt); }, 9000);
+      }).then(function(ok){ return ok ? true : one(i + 1); });
+    }
+    return one(0);
+  }
+  function setStatus(ok){
+    var box = $("status");
+    box.classList.toggle("on", ok);
+    box.classList.toggle("off", !ok);
+    $("statusText").textContent = ok ? "متصل" : "بيتصل…";
+  }
+  function connect(){
+    loadLib().then(function(ok){
+      if (!ok){ setStatus(false); toast("مفيش اتصال بالإنترنت — الرسايل القديمة بتظهر من جهازك"); return; }
+      BROKERS.forEach(function(url){
+        var c;
+        try{
+          c = window.mqtt.connect(url, {
+            connectTimeout: 9000, reconnectPeriod: 4000, keepalive: 30, clean: true,
+            clientId: "lschat-" + Math.random().toString(16).slice(2, 12)
+          });
+        }catch(e){ return; }
+        st.clients.push(c);
+        c.on("connect", function(){
+          st.online++; setStatus(true);
+          c.subscribe(T_MSG + "+", { qos: 1 });
+        });
+        c.on("message", onPayload);
+        c.on("close", function(){ st.online = Math.max(0, st.online - 1); if (!st.online) setStatus(false); });
+        c.on("error", function(){});
+      });
+    });
+  }
+  function publish(topic, payload){
+    var any = false;
+    st.clients.forEach(function(c){
+      if (c.connected){ any = true; c.publish(topic, payload, { qos: 1, retain: true }, function(){}); }
+    });
+    return any;
+  }
+  function onPayload(topic, payload){
+    if (topic.indexOf(T_AUD) === 0){
+      var aid = topic.slice(T_AUD.length);
+      var mm = st.msgs[aid];
+      if (mm && !mm.blob){
+        mm.blob = new Blob([payload], { type: mm.m || "audio/webm" });
+        dbPut(snap(mm)); refreshVoice(aid);
+      }
+      return;
+    }
+    if (topic.indexOf(T_MSG) !== 0) return;
+    var mid = topic.slice(T_MSG.length);
+    var raw = payload.toString();
+    if (!raw){
+      if (st.msgs[mid]) removeLocal(mid);
+      return;
+    }
+    var data;
+    try{ data = JSON.parse(raw); }catch(e){ return; }
+    if (!data || !data.id) return;
+    var ex = st.msgs[data.id];
+    if (ex){
+      var nt = String(data.t || "").slice(0, MAX_TEXT);
+      if ((Number(data.ed) || 0) > (Number(ex.ed) || 0) && nt !== ex.t){
+        ex.t = nt; ex.ed = Number(data.ed) || Date.now();
+        dbPut(snap(ex));
+        renderNode(ex);
+      }
+      return;
+    }
+    addMsg({
+      id: String(data.id), ts: Number(data.ts) || Date.now(),
+      n: String(data.n || "مجهول").slice(0, 24),
+      k: data.k === "voice" ? "voice" : "text",
+      t: String(data.t || "").slice(0, MAX_TEXT),
+      d: Number(data.d) || 0, m: data.m || "audio/webm", c: String(data.c || ""),
+      ed: Number(data.ed) || 0, blob: null
+    }, false);
+  }
+  function snap(m){
+    return { id: m.id, ts: m.ts, n: m.n, k: m.k, t: m.t, d: m.d, m: m.m, c: m.c || "", ed: m.ed || 0, blob: m.blob || null };
+  }
+  function addMsg(m, isLocal){
+    if (st.msgs[m.id]) return;
+    st.msgs[m.id] = m;
+    dbPut(snap(m));
+    var stick = nearBottom();
+    place(m);
+    if (m.k === "voice" && !m.blob) fetchAudio(m);
+    if (stick || isLocal) toBottom();
+  }
+  function fetchAudio(m){
+    if (m.blob || st.audioReq[m.id] === "done" || st.audioReq[m.id] === "fail") return;
+    if ((st.audioReq[m.id] || 0) > 3){ st.audioReq[m.id] = "fail"; markAudioMissing(m.id); return; }
+    var c = null;
+    for (var i = 0; i < st.clients.length; i++){ if (st.clients[i].connected){ c = st.clients[i]; break; } }
+    if (!c){ st.audioReq[m.id] = (st.audioReq[m.id] || 0) + 1; setTimeout(function(){ fetchAudio(m); }, 3000); return; }
+    st.audioReq[m.id] = "asking";
+    var topic = T_AUD + m.id, done = false;
+    function onAud(t, p){
+      if (t !== topic) return;
+      m.blob = new Blob([p], { type: m.m || "audio/webm" });
+      dbPut(snap(m)); refreshVoice(m.id); finish(true);
+    }
+    function finish(ok){
+      if (done) return;
+      done = true;
+      st.audioReq[m.id] = ok ? "done" : "fail";
+      try{ c.removeListener("message", onAud); c.unsubscribe(topic); }catch(e){}
+      if (!ok) markAudioMissing(m.id);
+    }
+    c.on("message", onAud);
+    c.subscribe(topic, { qos: 1 }, function(){});
+    setTimeout(function(){ finish(false); }, 9000);
+  }
+
+  /* ---------------- sending ---------------- */
+  function sendText(){
+    var text = (elInput.value || "").trim();
+    if (!text) return;
+    if (!st.name){ askName(function(){ sendText(); }); return; }
+    if (Date.now() - st.lastSend < 1200){ toast("استنى لحظة بين الرسايل"); return; }
+    if (!connected()){ toast("مفيش اتصال دلوقتي — جرّب تاني بعد لحظة"); return; }
+    st.lastSend = Date.now();
+    var m = { id: newId(), ts: Date.now(), n: st.name, k: "text", t: text.slice(0, MAX_TEXT), d: 0, m: "", c: st.cid, blob: null };
+    addMsg(m, true);
+    publish(T_MSG + m.id, JSON.stringify({ v: 1, id: m.id, ts: m.ts, n: m.n, k: "text", t: m.t, c: st.cid }));
+    elInput.value = ""; resize(); $("send").disabled = true;
+  }
+  function sendVoice(blob, secs, mime){
+    if (!st.name){ askName(function(){ sendVoice(blob, secs, mime); }); return; }
+    if (!connected()){ toast("مفيش اتصال دلوقتي — جرّب تاني بعد لحظة"); return; }
+    var m = { id: newId(), ts: Date.now(), n: st.name, k: "voice", t: "", d: secs, m: mime, c: st.cid, blob: blob };
+    addMsg(m, true);
+    blob.arrayBuffer().then(function(buf){
+      publish(T_AUD + m.id, new Uint8Array(buf));
+      publish(T_MSG + m.id, JSON.stringify({ v: 1, id: m.id, ts: m.ts, n: m.n, k: "voice", d: Math.round(secs*10)/10, m: mime, c: st.cid }));
+    }).catch(function(){ toast("الصوت مش اتبعت — جرّب تاني"); });
+  }
+
+  /* ---------------- recording ---------------- */
+  var rs = { mr: null, chunks: [], t0: 0, timer: null, stream: null, mime: "" };
+  function pickMime(){
+    var list = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+    if (!window.MediaRecorder) return "";
+    for (var i = 0; i < list.length; i++){
+      try{ if (MediaRecorder.isTypeSupported(list[i])) return list[i]; }catch(e){}
+    }
+    return "";
+  }
+  function stopTracks(){
+    if (rs.stream){ rs.stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); rs.stream = null; }
+  }
+  function startRec(){
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast("المتصفح ده مش بيسجل صوت"); return; }
+    if (rs.mr) return;
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function(stream){
+      rs.stream = stream; rs.mime = pickMime();
+      var opts = { audioBitsPerSecond: 24000 };
+      if (rs.mime) opts.mimeType = rs.mime;
+      var mr;
+      try{ mr = new MediaRecorder(stream, opts); }
+      catch(e){ try{ mr = new MediaRecorder(stream); rs.mime = ""; }catch(e2){ toast("مش قادر أسجل على المتصفح ده"); stopTracks(); return; } }
+      rs.mr = mr; rs.chunks = []; rs.t0 = Date.now();
+      var sendNext = true;
+      rs._cancel = function(){ sendNext = false; };
+      mr.ondataavailable = function(ev){ if (ev.data && ev.data.size) rs.chunks.push(ev.data); };
+      mr.onstop = function(){
+        var secs = (Date.now() - rs.t0) / 1000;
+        var chunks = rs.chunks.slice();
+        var type = (rs.mime || (chunks[0] && chunks[0].type) || "audio/webm").split(";")[0];
+        rs.mr = null; stopTracks();
+        elRec.hidden = true; clearInterval(rs.timer);
+        if (!sendNext) return;
+        var blob = new Blob(chunks, { type: type });
+        if (blob.size < 1000 || secs < 0.5){ toast("التسجيل قصير جدًا"); return; }
+        sendVoice(blob, secs, type);
+      };
+      mr.start(250);
+      elRec.hidden = false; elRecTime.textContent = "0:00";
+      rs.timer = setInterval(function(){
+        var s = (Date.now() - rs.t0) / 1000;
+        elRecTime.textContent = mmss(s);
+        if (s >= MAX_SEC) stopRec(true);
+      }, 250);
+    }).catch(function(){ toast("لازم تسمح للمتصفح يستخدم الميكروفون"); });
+  }
+  function stopRec(send){
+    if (!rs.mr) return;
+    if (!send && rs._cancel) rs._cancel();
+    if (rs.mr.state !== "inactive") rs.mr.stop();
+  }
+
+  /* ---------------- name ---------------- */
+  function askName(cb){
+    askName._cb = cb || null;
+    $("nameModal").hidden = false;
+    $("nameInput").value = st.name || "";
+    setTimeout(function(){ try{ $("nameInput").focus(); }catch(e){} }, 120);
+  }
+  function saveName(){
+    var v = ($("nameInput").value || "").trim().slice(0, 24);
+    if (!v){ toast("اكتب اسمك الأول"); return; }
+    st.name = v;
+    try{ localStorage.setItem("ls-chat-name", v); }catch(e){}
+    $("nameModal").hidden = true;
+    $("nameBtn").textContent = v;
+    var cb = askName._cb; askName._cb = null;
+    if (cb) cb();
+  }
+
+  /* ---------------- boot ---------------- */
+  function resize(){ elInput.style.height = "auto"; elInput.style.height = Math.min(120, elInput.scrollHeight) + "px"; }
+  function boot(){
+    try{ st.name = localStorage.getItem("ls-chat-name") || ""; }catch(e){}
+    try{
+      st.cid = localStorage.getItem("ls-chat-cid") || "";
+      if (!st.cid){ st.cid = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); localStorage.setItem("ls-chat-cid", st.cid); }
+    }catch(e){ st.cid = "c" + Math.random().toString(36).slice(2,9); }
+    $("nameBtn").textContent = st.name || "الاسم";
+    st.empty = $("empty");
+    openDB().then(dbAll).then(function(rows){
+      rows.sort(function(a, b){ return a.ts - b.ts; });
+      rows.forEach(function(m){ st.msgs[m.id] = m; place(m); });
+      if (rows.length) $("empty").style.display = "none";
+      rows.forEach(function(m){ if (m.k === "voice" && !m.blob) fetchAudio(m); });
+      toBottom();
+      if (!st.name) askName(null);
+    });
+    connect();
+
+    elMsg.addEventListener("click", function(ev){
+      var b = ev.target && ev.target.closest ? ev.target.closest("[data-act]") : null;
+      if (!b) return;
+      var holder = b.closest(".msg");
+      if (!holder) return;
+      var id = holder.dataset.id;
+      if (b.dataset.act === "edit") startEdit(id);
+      else if (b.dataset.act === "del") askDelete(id);
+    });
+    $("composer").addEventListener("submit", function(e){ e.preventDefault(); sendText(); });
+    elInput.addEventListener("input", function(){ resize(); $("send").disabled = !elInput.value.trim(); });
+    elInput.addEventListener("keydown", function(e){
+      if (e.key === "Enter" && !e.shiftKey && window.innerWidth > 820){ e.preventDefault(); sendText(); }
+    });
+    $("mic").addEventListener("click", startRec);
+    $("recCancel").addEventListener("click", function(){ stopRec(false); });
+    $("recSend").addEventListener("click", function(){ stopRec(true); });
+    $("nameSave").addEventListener("click", saveName);
+    $("nameInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); saveName(); } });
+    $("nameSkip").addEventListener("click", function(){ $("nameModal").hidden = true; });
+    $("nameBtn").addEventListener("click", function(){ askName(null); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+<script>
+(function(){
+  var ROOT="osamaelbaz5/lang/v1/qa", TQ=ROOT+"/q/", TA=ROOT+"/a/";
+  var CDNS=["https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js","https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"];
+  var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
+  var $=function(id){ return document.getElementById(id); };
+  var clients=[], online=0, log=load();
+  function load(){ try{ return JSON.parse(localStorage.getItem("qa_log")||"{}"); }catch(e){ return {}; } }
+  function save(){ try{ localStorage.setItem("qa_log", JSON.stringify(log)); }catch(e){} }
+  function when(ts){ try{ return new Date(ts).toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"}); }catch(e){ return ""; } }
+  function status(ok){ var b=$("qaStatus"); if(!b) return; b.classList.toggle("on", !!ok); $("qaStatusText").textContent = ok ? "متصل" : "بيتصل…"; }
+  function msg(text, kind){ var m=$("qaMsg"); m.hidden=!text; m.textContent=text||""; m.className="qa-msg"+(kind?" "+kind:""); }
+  function render(){
+    var ids=Object.keys(log).sort(function(a,b){ return (log[b].ts||0)-(log[a].ts||0); });
+    var box=$("qaList");
+    if(!ids.length){ box.hidden=true; box.innerHTML=""; return; }
+    box.hidden=false; box.innerHTML="";
+    ids.slice(0,20).forEach(function(id){
+      var e=log[id]||{};
+      var item=document.createElement("div"); item.className="qa-item";
+      var q=document.createElement("div"); q.className="qa-q"; q.textContent=e.q||"";
+      var a=document.createElement("div"); a.className="qa-a"; a.textContent=e.a?e.a:"مستني الرد…";
+      var t=document.createElement("div"); t.className="qa-time"; t.textContent=when(e.ts||Date.now());
+      item.appendChild(q); item.appendChild(a); item.appendChild(t); box.appendChild(item);
+    });
+  }
+  function pub(topic, obj, cb){
+    var done=false, any=false;
+    clients.forEach(function(c){
+      if(!c.connected) return;
+      any=true;
+      c.publish(topic, JSON.stringify(obj), {qos:1, retain:true}, function(err){
+        if(done) return;
+        if(!err){ done=true; cb(null); }
+      });
+    });
+    if(!any) cb(new Error("offline"));
+  }
+  function loadLib(){
+    return new Promise(function(res){
+      if(window.mqtt) return res(true);
+      var i=0;
+      (function one(){
+        if(i>=CDNS.length) return res(!!window.mqtt);
+        var s=document.createElement("script"); s.src=CDNS[i]; s.async=true;
+        s.onload=function(){ res(!!window.mqtt); };
+        s.onerror=function(){ i++; one(); };
+        document.head.appendChild(s);
+        setTimeout(function(){ if(!window.mqtt){ i++; one(); } }, 9000);
+      })();
+    });
+  }
+  function onMsg(topic, payload){
+    if(topic.indexOf(TA)!==0) return;
+    var id=topic.slice(TA.length), raw=payload.toString();
+    if(!raw) return;
+    var data; try{ data=JSON.parse(raw); }catch(e){ return; }
+    if(!data) return;
+    log[id]=log[id]||{q:data.q||"", ts:Date.now()};
+    if(data.q && !log[id].q) log[id].q=data.q;
+    log[id].a=data.t||data.a||"";
+    if(data.ts) log[id].ts=data.ts;
+    save(); render();
+  }
+  function connect(){
+    loadLib().then(function(ok){
+      if(!ok){ status(false); msg("مفيش اتصال بالإنترنت — السؤال مش هيتبعت دلوقتي.","err"); return; }
+      BROKERS.forEach(function(url){
+        var c;
+        try{ c=window.mqtt.connect(url,{connectTimeout:9000,reconnectPeriod:4000,keepalive:30,clean:true,clientId:"lsqa-"+Math.random().toString(16).slice(2,12)}); }catch(e){ return; }
+        clients.push(c);
+        c.on("connect", function(){ online++; status(true); c.subscribe(TA+"+",{qos:1}); });
+        c.on("message", onMsg);
+        c.on("close", function(){ online=Math.max(0,online-1); if(!online) status(false); });
+        c.on("error", function(){});
+      });
+    });
+  }
+  var form=$("qaForm");
+  if(form){
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var box=$("qaInput"), text=(box.value||"").trim();
+      if(!text){ box.focus(); return; }
+      var id="q"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      log[id]={q:text, ts:Date.now()}; save(); render();
+      var btn=$("qaSend"); btn.disabled=true;
+      msg("بيبعت…");
+      pub(TQ+id, {id:id, q:text, ts:Date.now()}, function(err){
+        btn.disabled=false;
+        if(err){ msg("مش قادر يبعت دلوقتي — اتأكد إن النت شغال وجرّب تاني. سؤالك لسه مكتوب فوق.","err"); return; }
+        box.value=""; msg("اتبعت ✓ — الرد هيظهر هنا أول ما يوصل.","ok");
+      });
+    });
+  }
+  render(); connect();
+})();
+</script>
+</body>
+</html>
