@@ -64,6 +64,7 @@ a{color:inherit;text-decoration:none}
   <div id="body"></div>
   <p class="note">اضغط أي كلمة تسمعها بالألماني. الحوار تحت الكلمات بيتسمع سطر سطر.</p>
 </div>
+<script src="./clips.js"></script>
 <script>
 (function(){
   var state={index:null, area:null};
@@ -77,7 +78,8 @@ a{color:inherit;text-decoration:none}
   function playBtn(src){
     var b=el("button","play","▶");
     b.type="button";
-    if(!src){ b.disabled=true; b.title="الصوت لسه مش متاح"; return b; }
+    var base=src?src.split("/").pop():""; var man=window.LSCLIPS||{};
+    if(!src||!man[base]){ b.disabled=true; b.title="الصوت لسه مش متاح"; return b; }
     b.addEventListener("click", function(){
       var a=new Audio(audioUrl(src));
       var p=a.play();
