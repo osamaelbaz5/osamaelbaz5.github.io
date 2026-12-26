@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#eef3fc" />
+<title>الامتحان — ألماني خطوة بخطوة</title>
+<style>
+:root{--page:#eef3fc;--ink:#101828;--ink2:#5b6478;--line:#e2e8f4;--card:#fff;--accent:#1d4ed8;--soft:#e8efff;--ok:#15803d;--bad:#b91c1c;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:14px 14px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{font-weight:800}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--ink2)}
+.nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero{background:linear-gradient(135deg,#0b1220,#1e1b4b 55%,#1d4ed8);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:14px}
+.hero h1{margin:0;font-size:22px}
+.hero p{margin:8px 0 0;font-size:13px;opacity:.88}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.facts span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;position:sticky;top:0;z-index:6;background:var(--page);padding:8px 2px}
+.tabs button{flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.de{direction:ltr;text-align:right;unicode-bidi:plaintext;font-weight:700}
+.ar{font-size:13px;color:var(--ink2)}
+.skill{font-size:12px;color:var(--accent);font-weight:800}
+h2{margin:0 0 6px;font-size:18px}
+h3{margin:14px 0 6px;font-size:15px}
+.how{background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;color:var(--ink2);margin:8px 0}
+.item{border-top:1px dashed var(--line);padding:10px 0}
+.item:first-child{border-top:0}
+.qa{display:flex;gap:10px;align-items:flex-start}
+.play{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--accent);font-size:14px;cursor:pointer}
+.play[disabled]{opacity:.35;cursor:default}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:13.5px;cursor:pointer;direction:ltr;text-align:right}
+.opt.correct{border-color:var(--ok);background:#ecfdf3;color:#14532d;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:#fef2f2;color:#7f1d1d}
+.why{display:none;margin-top:8px;background:#f7faff;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:12.5px;color:var(--ink2)}
+.why.on{display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:11.5px;border-radius:999px;padding:2px 9px;background:#f1f5fd;color:var(--ink2);border:1px solid var(--line)}
+.key{display:none;margin-top:10px}
+.key.on{display:block}
+.key table{width:100%;border-collapse:collapse;font-size:12.5px}
+.key td,.key th{border:1px solid var(--line);padding:6px 8px;text-align:right}
+.btn{min-height:40px;padding:9px 14px;border-radius:10px;border:1px solid var(--accent);background:var(--soft);color:var(--accent);font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.note{font-size:12px;color:var(--ink2);margin-top:16px}
+.mistake{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;margin-top:8px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./">ألماني خطوة بخطوة</a>
+    <nav class="nav" aria-label="صفحات الموقع">
+      <a href="./">الرئيسية</a>
+      <a href="./#/de">الألماني</a>
+      <a href="./library.html">المكتبة</a>
+      <a href="./grammatik.html">قواعد</a>
+      <a href="./exams.html" aria-current="page">امتحان</a>
+      <a href="./#/de/downloads">تنزيل</a>
+      <a href="./#/de/texts">نصوص</a>
+      <a href="./talk.html">تواصل</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <h1>الامتحان</h1>
+    <p id="intro"></p>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="body"></div>
+  <p class="note">كل سؤال وراه تفسير بالعربي. الأزرار اللي صوتها لسه مش متاح بتظهر مقفولة، مش مكسورة.</p>
+</div>
+<script src="./clips.js"></script>
+<script src="./exams.js"></script>
+<script src="./writing.js"></script>
+<script src="./listening.js"></script>
+<script>
+(function(){
+  var EX=window.LSEXAMS||{parts:[],exams:[],skills:[]};
+  var WR=window.LSWRITING||{units:[]};
+  var LS=window.LSLISTEN||{items:[]};
+  var CL=window.LSCLIPS||{};
+  var state={view:"exam"};
+  function $(id){return document.getElementById(id)}
+  function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e}
+  function has(id){ return !!(id && CL[id+".mp3"]) }
+  function playBtn(id){
+    var b=el("button","play","▶"); b.type="button";
+    if(!has(id)){ b.disabled=true; b.title="الصوت لسه مش متاح"; return b }
+    b.addEventListener("click",function(){
+      var a=new Audio("./"+id+".mp3"); var p=a.play();
+      if(p&&p.catch)p.catch(function(){b.textContent="✕"});
+      b.textContent="■";
+      a.addEventListener("ended",function(){b.textContent="▶"});
+      a.addEventListener("error",function(){b.textContent="✕"});
+    });
+    return b;
+  }
+  function facts(){
+    var parts=EX.parts||[], skills=EX.skills||[], mocks=EX.exams||[];
+    var clips=0;
+    parts.forEach(function(p){ (p.items||[]).forEach(function(it){ (it.audio||[]).forEach(function(a){ if(has(a.id)) clips++ }) }) });
+    var f=$("facts"); f.innerHTML="";
+    f.appendChild(el("span",null,parts.length+" جزء"));
+    f.appendChild(el("span",null,skills.length+" مهارات"));
+    f.appendChild(el("span",null,mocks.length+" نموذج كامل"));
+    f.appendChild(el("span",null,(WR.units||[]).length+" وحدة كتابة"));
+    f.appendChild(el("span",null,(LS.items||[]).length+" موقف استماع"));
+    f.appendChild(el("span",null,clips+" تسجيل صوتي"));
+  }
+  function renderTabs(){
+    var t=$("tabs"); t.innerHTML="";
+    var opts=[["exam","الامتحان"],["mocks","النماذج الكاملة"],["writing","الكتابة"],["listening","الاستماع"]];
+    opts.forEach(function(o){
+      var b=el("button",null,o[1]); b.type="button";
+      b.setAttribute("aria-pressed",state.view===o[0]?"true":"false");
+      b.addEventListener("click",function(){ state.view=o[0]; renderTabs(); render() });
+      t.appendChild(b);
+    });
+  }
+  function itemNode(it){
+    var box=el("div","item");
+    var qa=el("div","qa");
+    var au=(it.audio&&it.audio[0])?it.audio[0].id:null;
+    if(au) qa.appendChild(playBtn(au));
+    var txt=el("div");
+    txt.appendChild(el("div","ar",it.q||""));
+    if(it.audio&&it.audio[0]&&it.audio[0].text) txt.appendChild(el("div","de",it.audio[0].text));
+    qa.appendChild(txt);
+    box.appendChild(qa);
+    var opts=el("div","opts");
+    (it.o||[]).forEach(function(o,i){
+      var b=el("button","opt",o); b.type="button";
+      b.addEventListener("click",function(){
+        var kids=opts.querySelectorAll(".opt");
+        for(var k=0;k<kids.length;k++){ kids[k].classList.remove("correct","wrong") }
+        if(i===it.c){ b.classList.add("correct") } else { b.classList.add("wrong"); if(kids[it.c]) kids[it.c].classList.add("correct") }
+        var w=box.querySelector(".why"); if(w) w.classList.add("on");
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    if(it.why){ var w=el("div","why",it.why); box.appendChild(w) }
+    return box;
+  }
+  function renderExam(){
+    var box=$("body"); box.innerHTML="";
+    (EX.skills||[]).forEach(function(sk){
+      var parts=(EX.parts||[]).filter(function(p){return p.skill===sk.id});
+      if(!parts.length) return;
+      var head=el("div","card");
+      var h=el("h2",null,sk.de+" · "+sk.ar); h.style.margin="0"; head.appendChild(h);
+      head.appendChild(el("div","ar",(sk.note||"")+(sk.mins?" · "+sk.mins+" دقيقة":"")));
+      head.appendChild(el("div","chips",null));
+      head.querySelector(".chips").appendChild(el("span","chip",parts.length+" جزء"));
+      box.appendChild(head);
+      parts.forEach(function(p){
+        var c=el("div","card");
+        c.appendChild(el("div","skill",sk.ar+" · الجزء "+p.teil));
+        c.appendChild(el("h3",null,p.title||""));
+        var chips=el("div","chips");
+        chips.appendChild(el("span","chip",(p.items||[]).length+" سؤال"));
+        if(p.points) chips.appendChild(el("span","chip",p.points+" نقطة"));
+        c.appendChild(chips);
+        if(p.how) c.appendChild(el("div","how",p.how));
+        (p.items||[]).forEach(function(it){ c.appendChild(itemNode(it)) });
+        box.appendChild(c);
+      });
+    });
+  }
+  function renderMocks(){
+    var box=$("body"); box.innerHTML="";
+    (EX.exams||[]).forEach(function(m){
+      var c=el("div","card");
+      c.appendChild(el("h2",null,m.title||""));
+      var chips=el("div","chips");
+      chips.appendChild(el("span","chip",(m.order||[]).length+" جزء"));
+      if(m.minutes) chips.appendChild(el("span","chip",m.minutes+" دقيقة"));
+      chips.appendChild(el("span","chip",(m.key||[]).length+" إجابة"));
+      c.appendChild(chips);
+      var order=el("div","ar","الأجزاء: "+(m.order||[]).join(" · "));
+      c.appendChild(order);
+      var b=el("button","btn","شوف الحل"); b.type="button";
+      var key=el("div","key");
+      var tb=el("table");
+      (m.key||[]).forEach(function(k){
+        var tr=el("tr");
+        tr.appendChild(el("td",null,k.id));
+        tr.appendChild(el("td",null,k.answer));
+        tb.appendChild(tr);
+      });
+      key.appendChild(tb);
+      b.addEventListener("click",function(){ key.classList.toggle("on") });
+      c.appendChild(b); c.appendChild(key);
+      box.appendChild(c);
+    });
+  }
+  function renderWriting(){
+    var box=$("body"); box.innerHTML="";
+    (WR.units||[]).forEach(function(u){
+      var c=el("div","card");
+      c.appendChild(el("h2",null,u.title||""));
+      if(u.goal) c.appendChild(el("div","ar",u.goal));
+      (u.blocks||[]).forEach(function(b){
+        c.appendChild(el("h3",null,b.t||b.title||""));
+        if(b.ar) c.appendChild(el("div","ar",b.ar));
+        if(b.de) c.appendChild(el("div","de",b.de));
+        (b.lines||[]).forEach(function(l){ c.appendChild(el("div","de",l)) });
+      });
+      (u.drills||[]).forEach(function(d){
+        var row=el("div","item");
+        row.appendChild(el("div","ar",d.task||d.q||""));
+        if(d.model){ var mm=el("div","de",d.model); mm.style.whiteSpace="pre-line"; mm.style.background="#f7faff"; mm.style.border="1px solid var(--line)"; mm.style.borderRadius="10px"; mm.style.padding="9px"; mm.style.marginTop="6px"; row.appendChild(mm) }
+        if(d.ar) row.appendChild(el("div","ar",d.ar));
+        c.appendChild(row);
+      });
+      (u.mistakes||[]).forEach(function(m){
+        var mm=el("div","mistake");
+        mm.appendChild(el("div","ar","الغلطة: "+(m.wrong||"")));
+        mm.appendChild(el("div","de",m.right||""));
+        if(m.why) mm.appendChild(el("div","ar",m.why));
+        c.appendChild(mm);
+      });
+      box.appendChild(c);
+    });
+  }
+  function renderListening(){
+    var box=$("body"); box.innerHTML="";
+    (LS.items||[]).forEach(function(it){
+      var c=el("div","card");
+      c.appendChild(el("h2",null,it.title||""));
+      var chips=el("div","chips");
+      if(it.where) chips.appendChild(el("span","chip",it.where));
+      c.appendChild(chips);
+      (it.audio||[]).forEach(function(a){
+        var row=el("div","item");
+        var qa=el("div","qa");
+        qa.appendChild(playBtn(a.id));
+        var t=el("div"); t.appendChild(el("div","de",a.text||""));
+        if(a.ar) t.appendChild(el("div","ar",a.ar));
+        qa.appendChild(t); row.appendChild(qa); c.appendChild(row);
+      });
+      (it.qs||[]).forEach(function(q){
+        c.appendChild(itemNode(q));
+      });
+      if(it.words&&it.words.length){
+        var w=el("div","card"); w.appendChild(el("h3",null,"كلمات الموقف"));
+        it.words.forEach(function(x){ w.appendChild(el("div","ar",(x.de||"")+" — "+(x.ar||""))) });
+        c.appendChild(w);
+      }
+      if(it.tip) c.appendChild(el("div","how",it.tip));
+      box.appendChild(c);
+    });
+  }
+  function render(){
+    if(state.view==="exam") renderExam();
+    else if(state.view==="mocks") renderMocks();
+    else if(state.view==="writing") renderWriting();
+    else renderListening();
+  }
+  $("intro").textContent=(EX.intro||"");
+  facts(); renderTabs(); render();
+})();
+</script>
+</body>
+</html>
