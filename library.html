@@ -89,9 +89,13 @@ a{color:inherit;text-decoration:none}
     {bg:"#ffe9e9",fg:"#b91c1c",line:"#fbc4c4"},
     {bg:"#e4f3fd",fg:"#0369a1",line:"#bcdff6"},
     {bg:"#fdf6dc",fg:"#854d0e",line:"#f0e2a8"},
-    {bg:"#e6ebfa",fg:"#1e3a8a",line:"#c2cef0"}
+    {bg:"#e6ebfa",fg:"#1e3a8a",line:"#c2cef0"},
+    {bg:"#fdeaea",fg:"#7f1d1d",line:"#f6c9c9"},
+    {bg:"#e3f5f3",fg:"#115e59",line:"#bfe6e2"},
+    {bg:"#f1f7e3",fg:"#3f6212",line:"#dbe8bd"},
+    {bg:"#fde8f0",fg:"#831843",line:"#f7c3d8"}
   ];
-  var AREA_FIXED={home:0,essen:1,kleidung:2,verkehr:3,arbeit:4,einkaufen:5,gesundheit:6,restaurant:7,bank:8,post:9,behoerden:10,schule:11,notfall:12,telefon:13,zeit:14,familie:15,freizeit:16,reisen:17,bewerbung:18,wohnung:19};
+  var AREA_FIXED={home:0,essen:1,kleidung:2,verkehr:3,arbeit:4,einkaufen:5,gesundheit:6,essen_auswaerts:7,geld_post:8,behoerden:9,kinder:10,sicherheit:11,telefon_internet:12,zeit_weg:13,familie_gefuehle:14,freizeit:15,arbeit_wohnen:16,koerperpflege:17,reise:18};
   function areaColor(slug){
     if(Object.prototype.hasOwnProperty.call(AREA_FIXED,slug)) return AREA_PALETTE[AREA_FIXED[slug]];
     var h=0, s=String(slug||"");
