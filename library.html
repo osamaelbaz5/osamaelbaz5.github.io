@@ -140,11 +140,41 @@ a{color:inherit;text-decoration:none}
   }
   function areaFromHash(){
     var m=(location.hash||"").match(/^#\/([a-z0-9-]+)/);
-    return m?m[1]:(state.index.areas[0]&&state.index.areas[0].slug);
+    return m?m[1]:null;
+  }
+  function renderIndex(){
+    var box=$("body");
+    box.innerHTML="";
+    var areas=(state.index&&state.index.areas)||[];
+    var head=el("p","note","كل مجال لوحده: افتح المجال تشوف كلماته وحواراته.");
+    box.appendChild(head);
+    areas.forEach(function(meta){
+      fetch("./vocab/"+meta.file,{cache:"no-store"}).then(function(r){return r.json()}).then(function(ar){
+        var topics=(ar.topics||[]);
+        var words=topics.reduce(function(n,t){return n+((t.words||[]).length)},0);
+        var card=el("section","topic");
+        card.appendChild(el("h2",null,(meta.title&&meta.title.ar)||ar.area||meta.slug));
+        card.appendChild(el("p","sub",topics.length+" موضوع · "+words+" كلمة"));
+        var list=el("div","words");
+        topics.forEach(function(t){
+          var row=document.createElement("a");
+          row.className="word";
+          row.href="#/"+meta.slug;
+          var left=document.createElement("div");
+          left.appendChild(el("div","de",(t.title&&t.title.de)||""));
+          left.appendChild(el("div","ar",((t.title&&t.title.ar)||"")+" · "+((t.words||[]).length)+" كلمة"));
+          row.appendChild(left);
+          list.appendChild(row);
+        });
+        card.appendChild(list);
+        box.appendChild(card);
+      }).catch(function(){});
+    });
   }
   function loadArea(slug){
+    if(!slug){ state.area=null; renderAreas(); renderIndex(); return; }
     var meta=(state.index.areas||[]).filter(function(a){return a.slug===slug})[0];
-    if(!meta){ state.area=null; renderAreas(); renderArea(); return; }
+    if(!meta){ state.area=null; renderAreas(); renderIndex(); return; }
     fetch("./vocab/"+meta.file+"?v=1",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
       state.area=j; renderAreas(); renderArea();
     }).catch(function(){ state.area=null; renderAreas(); renderArea(); });
