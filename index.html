@@ -11,13 +11,13 @@
 </head>
 <body>
     <div id="root"></div>
-    <script src="./lessons-100.js?v=202612260115"></script>
-    <script src="./texts.js?v=202612260115"></script>
-    <script src="./units.js?v=202612260115"></script>
-    <script src="./app-0019.js?v=202612260115"></script>
+    <script src="./lessons-101.js?v=202612260120"></script>
+    <script src="./texts.js?v=202612260120"></script>
+    <script src="./units.js?v=202612260120"></script>
+    <script src="./app-0019.js?v=202612260120"></script>
     <script>
     (function () {
-        var HREF = "./chat.html";
+        var HREF = "./ask.html";
         var css = document.createElement("style");
         css.textContent =
             ".ls-nav a[data-chat-pill]{background:#e8efff;border-color:#d7e2ff;color:#1d4ed8}" +
@@ -33,7 +33,7 @@
             a.textContent = "تواصل";
             a.setAttribute("data-chat-pill", "1");
             nav.appendChild(a);
-            if (!nav.querySelector("[data-ask-pill]")) { var q = document.createElement("a"); q.href = "./ask.html"; q.textContent = "اسأل"; q.setAttribute("data-ask-pill", "1"); nav.appendChild(q); }
+            var ct = nav.querySelector('a[href="./chat.html"]'); if (ct) ct.setAttribute("href", "./ask.html");
         }
         function fab() {
             if (document.querySelector(".chat-fab")) return;
