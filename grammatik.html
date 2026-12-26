@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#eef3fc" />
+<title>القواعد — ألماني خطوة بخطوة</title>
+<style>
+:root{--page:#eef3fc;--ink:#101828;--ink2:#5b6478;--line:#e2e8f4;--card:#fff;--accent:#1d4ed8;--accent-soft:#e8efff;--ok:#0f766e;--warn:#b45309;--shadow:0 14px 30px -18px rgb(16 24 40/.45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:14px 14px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{font-weight:800}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--ink2)}
+.nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero{background:linear-gradient(135deg,#0b1220,#1e1b4b 55%,#1d4ed8);color:#fff;border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.hero h1{margin:0;font-size:22px}
+.hero p{margin:8px 0 0;font-size:13px;opacity:.88}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.facts span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.filters button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--ink2);cursor:pointer;font-family:inherit}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.row .grow{flex:1;min-width:0}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.de{font-weight:700;font-size:15px;direction:ltr;text-align:right;unicode-bidi:plaintext}
+.ar{font-size:13px;color:var(--ink2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:11.5px;border-radius:999px;padding:2px 9px;background:#f1f5fd;color:var(--ink2);border:1px solid var(--line)}
+.chip.lvl{background:#eef2ff;color:#3730a3}
+.chip.new{background:#fff7ed;color:var(--warn)}
+.chip.taught{background:#ecfdf5;color:var(--ok)}
+h2{margin:0 0 4px;font-size:19px}
+h3{margin:16px 0 6px;font-size:15px}
+ul.rule{margin:0;padding-inline-start:20px}
+ul.rule li{margin:0 0 6px;font-size:13.5px}
+table{width:100%;border-collapse:collapse;margin:6px 0 0;font-size:13px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+th{background:#f7faff;font-weight:700}
+td:first-child,th:first-child{background:#fbfcff;font-weight:600}
+.ex{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding:8px 0}
+.ex:first-child{border-top:0}
+.ex .txt{flex:1;min-width:0}
+.play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--accent);font-size:13px;cursor:pointer;font-family:inherit}
+.play[disabled]{opacity:.35;cursor:default}
+.mistake{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:12px;margin-top:10px}
+.mistake .w{color:#b91c1c;font-weight:700;direction:ltr;text-align:right;unicode-bidi:plaintext}
+.mistake .r{color:var(--ok);font-weight:700;direction:ltr;text-align:right;unicode-bidi:plaintext}
+.back{display:inline-block;margin-bottom:10px;font-size:13px;color:var(--accent);font-weight:700}
+.rel{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rel a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--ink2)}
+.note{font-size:12px;color:var(--ink2);margin-top:16px}
+.flag{font-size:12px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./">ألماني خطوة بخطوة</a>
+    <nav class="nav" aria-label="صفحات الموقع">
+      <a href="./">الرئيسية</a>
+      <a href="./#/de">الألماني</a>
+      <a href="./library.html">المكتبة</a>
+      <a href="./grammatik.html" aria-current="page">قواعد</a>
+      <a href="./#/de/downloads">تنزيل</a>
+      <a href="./#/de/texts">نصوص</a>
+      <a href="./talk.html">تواصل</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <h1>القواعد</h1>
+    <p id="intro"></p>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div id="body"></div>
+  <p class="note">اضغط أي مثال تسمعه بالألماني. زر «اسمع الشرح» بيشغّل شرح الصفحة بالعربي.</p>
+</div>
+<script src="./clips.js"></script>
+<script src="./grammatik.js"></script>
+<script>
+(function(){
+  var G=window.LSGRAM||{pages:[]}, CL=window.LSCLIPS||{};
+  var state={filter:"all"};
+  function $(id){return document.getElementById(id)}
+  function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e}
+  function has(id){ return !!(id && CL[id+".mp3"]) }
+  function audioUrl(id){ return "./"+id+".mp3" }
+  function playBtn(id,label){
+    var b=el("button","play",label||"▶"); b.type="button";
+    if(!has(id)){ b.disabled=true; b.title="الصوت لسه مش متاح"; return b }
+    b.addEventListener("click",function(){
+      var a=new Audio(audioUrl(id)); var p=a.play();
+      if(p&&p.catch)p.catch(function(){b.textContent="✕"});
+      b.textContent="■";
+      a.addEventListener("ended",function(){b.textContent=label||"▶"});
+      a.addEventListener("error",function(){b.textContent="✕"});
+    });
+    return b;
+  }
+  function pages(){ return G.pages||[] }
+  function countClips(){
+    var n=0; pages().forEach(function(p){ (p.audio&&p.audio.de||[]).forEach(function(x){ if(has(x))n++ }); (p.audio&&p.audio.ar||[]).forEach(function(x){ if(has(x))n++ }) }); return n;
+  }
+  function factLine(){
+    var ps=pages(), taught=ps.filter(function(p){return p.status!=="جديد"}).length, fresh=ps.length-taught;
+    var a1=ps.filter(function(p){return p.level==="A1"}).length, a2=ps.length-a1;
+    var f=$("facts"); f.innerHTML="";
+    f.appendChild(el("span",null,ps.length+" صفحة"));
+    f.appendChild(el("span",null,a1+" A1 · "+a2+" A2"));
+    f.appendChild(el("span",null,taught+" مشروحة في الدروس"));
+    f.appendChild(el("span",null,fresh+" لسه جديدة"));
+    f.appendChild(el("span",null,countClips()+" تسجيل صوتي"));
+  }
+  function chips(p){
+    var w=el("div","chips");
+    w.appendChild(el("span","chip lvl",p.level));
+    if(p.status==="جديد"){ w.appendChild(el("span","chip new","جديد")) }
+    else {
+      var ls=(p.taught||[]).map(function(t){return t.level.toUpperCase()+" "+t.lesson});
+      w.appendChild(el("span","chip taught","درس "+ls.join(" · ")));
+    }
+    var ex=(p.examples||[]).length;
+    if(ex) w.appendChild(el("span","chip",ex+" مثال"));
+    return w;
+  }
+  function renderList(){
+    var box=$("body"); box.innerHTML="";
+    var ps=pages().filter(function(p){
+      if(state.filter==="all")return true;
+      if(state.filter==="A1"||state.filter==="A2")return p.level===state.filter;
+      if(state.filter==="new")return p.status==="جديد";
+      if(state.filter==="taught")return p.status!=="جديد";
+      return true;
+    });
+    ps.forEach(function(p){
+      var c=el("a","card"); c.href="#/"+p.id;
+      var row=el("div","row");
+      row.appendChild(el("div","num",String(p.n)));
+      var g=el("div","grow");
+      g.appendChild(el("div","de",p.title_de||""));
+      g.appendChild(el("div","ar",p.title_ar||""));
+      g.appendChild(chips(p));
+      row.appendChild(g);
+      c.appendChild(row);
+      box.appendChild(c);
+    });
+    if(!ps.length) box.appendChild(el("p","note","مفيش صفحات في التصنيف ده."));
+  }
+  function renderPage(p){
+    var box=$("body"); box.innerHTML="";
+    var back=el("a","back","→ رجوع لكل القواعد"); back.href="#/"; box.appendChild(back);
+    var c=el("div","card");
+    c.appendChild(el("h2",null,p.title_de||""));
+    c.appendChild(el("div","ar",p.title_ar||""));
+    c.appendChild(chips(p));
+    if(p.audio&&p.audio.ar&&p.audio.ar[0]){
+      var bar=el("div","ex");
+      var t=el("div","txt"); t.appendChild(el("div","ar","اسمع الشرح بالعربي"));
+      bar.appendChild(t);
+      bar.appendChild(playBtn(p.audio.ar[0],"▶"));
+      c.appendChild(bar);
+    }
+    if(p.summary){ var h=el("h3",null,"الشرح"); c.appendChild(h); c.appendChild(el("div","ar",p.summary)) }
+    if(p.rule&&p.rule.length){
+      c.appendChild(el("h3",null,"القاعدة"));
+      var ul=el("ul","rule"); p.rule.forEach(function(r){ ul.appendChild(el("li",null,r)) }); c.appendChild(ul);
+    }
+    if(p.table&&p.table.head&&p.table.head.length){
+      c.appendChild(el("h3",null,"الجدول"));
+      var tb=el("table"); var tr=el("tr");
+      p.table.head.forEach(function(h){ tr.appendChild(el("th",null,h)) });
+      tb.appendChild(tr);
+      (p.table.rows||[]).forEach(function(r){ var rr=el("tr"); r.forEach(function(x){ rr.appendChild(el("td",null,x)) }); tb.appendChild(rr) });
+      c.appendChild(tb);
+    }
+    if(p.examples&&p.examples.length){
+      c.appendChild(el("h3",null,"أمثلة"));
+      p.examples.forEach(function(ex){
+        var row=el("div","ex");
+        var t=el("div","txt");
+        t.appendChild(el("div","de",ex.de||""));
+        if(ex.ar) t.appendChild(el("div","ar",ex.ar));
+        row.appendChild(t);
+        row.appendChild(playBtn(ex.audio,"▶"));
+        c.appendChild(row);
+      });
+    }
+    if(p.mistake&&p.mistake.right){
+      var m=el("div","mistake");
+      m.appendChild(el("div","ar","الغلطة الشائعة"));
+      m.appendChild(el("div","w","✕ "+(p.mistake.wrong||"")));
+      m.appendChild(el("div","r","✓ "+p.mistake.right));
+      if(p.mistake.why) m.appendChild(el("div","ar",p.mistake.why));
+      c.appendChild(m);
+    }
+    if(p.related&&p.related.length){
+      c.appendChild(el("h3",null,"قواعد قريبة"));
+      var rel=el("div","rel");
+      p.related.forEach(function(id){
+        var q=pages().filter(function(x){return x.id===id})[0];
+        if(!q)return;
+        var a=el("a",null,q.title_ar||q.title_de); a.href="#/"+id; rel.appendChild(a);
+      });
+      c.appendChild(rel);
+    }
+    box.appendChild(c);
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var m=(location.hash||"").match(/^#\/(.+)$/);
+    var id=m?m[1]:null;
+    if(!id){ renderList(); return }
+    var p=pages().filter(function(x){return x.id===id})[0];
+    if(!p){ renderList(); return }
+    renderPage(p);
+  }
+  function buildFilters(){
+    var f=$("filters"); f.innerHTML="";
+    var opts=[["all","الكل"],["A1","A1"],["A2","A2"],["taught","مشروحة في الدروس"],["new","جديدة"]];
+    opts.forEach(function(o){
+      var b=el("button",null,o[1]); b.type="button";
+      b.setAttribute("aria-pressed",state.filter===o[0]?"true":"false");
+      b.addEventListener("click",function(){ state.filter=o[0]; buildFilters(); renderList() });
+      f.appendChild(b);
+    });
+  }
+  function boot(){
+    $("intro").textContent=(G&&G.intro)||"";
+    factLine(); buildFilters(); route();
+    window.addEventListener("hashchange",route);
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
