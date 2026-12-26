@@ -194,18 +194,25 @@ a{color:inherit;text-decoration:none}
     box.innerHTML="";
     var ar=$("areas"); if(ar) ar.style.display="flex";
     var areas=(state.index&&state.index.areas)||[];
-    var head=el("p","note","كل مجال لوحده: افتح المجال تشوف كلماته وحواراته.");
-    box.appendChild(head);
+    box.appendChild(el("p","note","كل مجال لوحده: افتح المجال تشوف كلماته وحواراته."));
+    var cards={};
+    areas.forEach(function(meta){
+      var col=areaColor(meta.slug);
+      var card=el("section","topic");
+      card.style.borderInlineStartWidth="4px"; card.style.borderInlineStartStyle="solid"; card.style.borderInlineStartColor=col.fg;
+      var hh=el("h2",null,(meta.title&&meta.title.ar)||meta.slug); hh.style.color=col.fg; card.appendChild(hh);
+      card.appendChild(el("p","sub",""));
+      card.appendChild(el("div","words"));
+      cards[meta.slug]=card;
+      box.appendChild(card);
+    });
     areas.forEach(function(meta){
       fetch("./vocab/"+meta.file,{cache:"no-store"}).then(function(r){return r.json()}).then(function(ar){
+        var card=cards[meta.slug]; if(!card) return;
         var topics=(ar.topics||[]);
         var words=topics.reduce(function(n,t){return n+((t.words||[]).length)},0);
-        var card=el("section","topic");
-        var col=areaColor(meta.slug);
-        card.style.borderInlineStartWidth="4px"; card.style.borderInlineStartStyle="solid"; card.style.borderInlineStartColor=col.fg;
-        var hh=el("h2",null,(meta.title&&meta.title.ar)||ar.area||meta.slug); hh.style.color=col.fg; card.appendChild(hh);
-        card.appendChild(el("p","sub",topics.length+" موضوع · "+words+" كلمة"));
-        var list=el("div","words");
+        var sub=card.querySelector(".sub"); if(sub) sub.textContent=topics.length+" موضوع · "+words+" كلمة";
+        var list=card.querySelector(".words");
         topics.forEach(function(t){
           var row=document.createElement("a");
           row.className="word";
@@ -216,8 +223,6 @@ a{color:inherit;text-decoration:none}
           row.appendChild(left);
           list.appendChild(row);
         });
-        card.appendChild(list);
-        box.appendChild(card);
       }).catch(function(){});
     });
   }
