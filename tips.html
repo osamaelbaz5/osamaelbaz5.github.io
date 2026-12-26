@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#eef3fc" />
+<title>نصايح — ألماني خطوة بخطوة</title>
+<style>
+:root{--page:#eef3fc;--ink:#101828;--ink2:#5b6478;--line:#e2e8f4;--card:#fff;--accent:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{font-weight:800}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--ink2)}
+.nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero{background:linear-gradient(135deg,#0b1220,#1e1b4b 55%,#1d4ed8);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:16px}
+.hero h1{margin:0;font-size:22px}
+.hero p{margin:8px 0 0;font-size:13px;opacity:.88}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.facts span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;font-size:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:17px;color:var(--accent)}
+ul{margin:0;padding-inline-start:20px}
+li{margin:0 0 12px;font-size:14.5px}
+li:last-child{margin-bottom:0}
+.single{font-size:14.5px;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./">ألماني خطوة بخطوة</a>
+    <nav class="nav" aria-label="صفحات الموقع">
+      <a href="./">الرئيسية</a>
+      <a href="./#/de">الألماني</a>
+      <a href="./library.html">المكتبة</a>
+      <a href="./grammatik.html">قواعد</a>
+      <a href="./exams.html">امتحان</a>
+      <a href="./tips.html" aria-current="page">نصايح</a>
+      <a href="./#/de/downloads">تنزيل</a>
+      <a href="./#/de/texts">نصوص</a>
+      <a href="./talk.html">تواصل</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <h1>نصايح</h1>
+    <p>نصايح في تعلم الألماني: الحفظ، الروتين، القواعد، الكلام، الاستماع، الكلمات، الامتحان، والحافز.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div id="body"></div>
+</div>
+<script>
+var TIPS={"groups": [{"key": "memorisation", "title": "الحفظ", "tips": ["احفظ قواعد النطق نفسها، مش الكلمات واحدة واحدة. اربط صوت الحرف بكلمة صغيرة متداولة عشان تثبت.", "عشان تحفظ فعل: انطق تصريفه بصوت عالي من خمس ل عشر مرات ومعاه معناه بالعربي. الكتابة مرة واحدة كفاية.", "الحفظ الحقيقي تكرار بصوت عالي، مش قراءة بعينك. زي ما بتنطق بتكتب.", "لو النهايات مش راضية تثبت، اعمل أمثلة من عندك بالكلمات اللي خدتها. الأمثلة بتثبت الإعراب أسرع من التكرار.", "الأفعال الشاذة مالهاش قاعدة تحسبها؛ احفظ تصريفها زي ما هو.", "عبارات الامتحان الجاهزة تستاهل تتحفظ صم، لأنها بتنفع في أي عرض أو مناقشة.", "متحفظش الكلمة لوحدها. احفظها في جملة من الدرس نفسه، عشان تفضل معاك الجملة ومعاها الكلمة."]}, {"key": "routine", "title": "الروتين والمراجعة", "tips": ["اقسم الدراسة تلات مراحل: قبل الحصة (شوف الفيديوهات قبلها بيومين)، الحصة نفسها، وبعدها قراءة.", "ساعتين في اليوم كفاية بشرط يكونوا شغل عميق: اقفل الباب، اقفل الموبايل، وابعد كل المشتتات.", "الواجب يتكتب بإيدك ويتصحح لك، والمذاكرة تكون جنب الكتاب مش بداله.", "راجع عشرين دقيقة كل يوم، وارجع للواجبات القديمة لأنها بتثبت اللي اتعلمته.", "لو مش فاضي، استغل المواصلات: عشرين دقيقة رايح وعشرين جاي = أربعين دقيقة ألماني في اليوم.", "حدد يوم في الأسبوع للمراجعة بس، مافيهوش درس جديد. اللي فات بيتثبت في اليوم ده.", "راجع الدرس بعد يومين وبعد أسبوع. الفيديو اللي شوفته مرة واحدة بيتنسي، والمشاهدة التانية بتكشف حاجات ماخدتش بالك منها أول مرة.", "التمارين آخر كل درس متعديهاش. هي اللي بتكشف اللي فهمته غلط قبل ما تكمّل عليه."]}, {"key": "grammar_mistakes", "title": "القواعد والأخطاء", "tips": ["وانت بتحل أمثلة، خلي جدول النهايات قدامك وارجع له كل مرة. سيب الجدول بس لما تحس إنك مش محتاجه.", "في الأفعال المنعكسة: افهم الفكرة، واحفظ ضمير الانعكاس بس، مش الفعل كله.", "الأفعال الشاذة هي أكتر حاجة بتوقع الناس في الامتحانات، فحطها في قايمة لوحدك وراجعها أكتر من غيرها.", "كل ما تغلط، اكتب الخطأ وسببه بالعربي في ورقة. الخطأ اللي فهمت سببه مش بترجعله."]}, {"key": "speaking", "title": "الكلام", "tips": ["اتكلم من أول يوم ومتستناش لما تبقى جاهز. الغلط في الكلام هو اللي بيعلمك، والسكوت بيخليك واقف مكانك.", "لو مش فاهم حاجة في الحوار، مش لازم تسكت: اطلب من اللي قدامك يعيد أو يتكلم أبطأ.", "اتكلم بصوت عالي وانت لوحدك. اللي بتقوله بيتثبت، واللي بتقراه بس بيتنسي.", "متستناش تفهم كل حاجة عشان تبدأ تتكلم. الكلام نفسه هو اللي بيعلّمك، ومش لازم يكون صح من أول مرة."]}, {"key": "listening", "title": "الاستماع", "tips": ["اسمع بودكاست أو حوارات ألمانية وانت ماشي أو في المواصلات؛ الوقت الضايع ده أكبر رصيد ليك.", "اسمع الحوار مرتين: مرة من غير ما تبص على العربي، ومرة وانت بتقرأ الترجمة. الأولانية بتربي ودنك، والتانية بتفهمك.", "عشرين دقيقة سماع كل يوم بتعمل أكتر من ساعة حفظ. خليها في المواصلات أو وانت ماشي."]}, {"key": "vocabulary", "title": "الكلمات", "tips": ["احفظ العبارات اللي الناس بتكررها في حياتها اليومية، مش الكلمات المفردة. العبارة الجاهزة بتنفعك من أول مستوى.", "الكلمة لوحدها مش لغة؛ اتعلمها في جملة قصيرة ومعاها أداتها عشان تعرف تستخدمها.", "اربط كل كلمة بحاجة في حياتك: مكتبك، شغلك، أكلك، البيت. الكلمة اللي ليها معنى عندك مش بتنسي."]}, {"key": "exam_prep", "title": "الامتحان", "tips": ["في امتحان الكلام، الجزء اللي تقدر تجهزه أحسن هو العرض: اختار موضوع، حضّر تلات دقايق، ووزعهم على خمس سلايدات.", "حل امتحان كامل بالوقت قبل الامتحان الحقيقي مرة على الأقل؛ الدرجة اللي بتجيبها لوحدك بتوريك فين المشكلة بالظبط.", "قبل أي امتحان، اعمل الامتحان التجريبي بالوقت. اللي بيتدرب على الوقت بيسلم، واللي بيتدرب على الأسئلة بس بيخلص متأخر."]}, {"key": "motivation", "title": "الحافز", "tips": ["لازم تكون مهتم وبتحب اللغة، مش بس بتذاكرها عشان امتحان. اللي بيتعلم غصب عنه بيقف عند أول صعوبة.", "قيس نفسك بالدروس اللي خلصتها مش باللي فاضل. اللي فاضل كتير دايمًا، واللي خلصته هو اللي بيتحسب."]}, {"key": "plateau", "title": "لما تحس إنك واقف", "tips": ["لما تحس إنك واقف، متقفش تراجع من الأول. كمّل في الجديد وارجع للناقص في نفس الدرس، لأن الرجوع الدايم بموت الحماس."]}]};
+(function(){
+  var box=document.getElementById("body");
+  var total=0;
+  TIPS.groups.forEach(function(g){
+    total+=g.tips.length;
+    var s=document.createElement("section");
+    var h=document.createElement("h2"); h.textContent=g.title; s.appendChild(h);
+    if(g.tips.length===1){
+      var p=document.createElement("p"); p.className="single"; p.textContent=g.tips[0]; s.appendChild(p);
+    } else {
+      var ul=document.createElement("ul");
+      g.tips.forEach(function(t){ var li=document.createElement("li"); li.textContent=t; ul.appendChild(li) });
+      s.appendChild(ul);
+    }
+    box.appendChild(s);
+  });
+  var f=document.getElementById("facts");
+  var a=document.createElement("span"); a.textContent=total+" نصيحة"; f.appendChild(a);
+  var b=document.createElement("span"); b.textContent=TIPS.groups.length+" باب"; f.appendChild(b);
+})();
+</script>
+</body>
+</html>
