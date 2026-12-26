@@ -86,8 +86,8 @@ h2{margin:20px 0 10px;font-size:17px}
     if(k.indexOf("a2")===0) a2++; else a1++;
     lw+=(x.words||[]).length;
     ldlg+=(x.dlg||[]).length;
-    lex+=(x.ex||[]).length;
-    lhw+=(x.hw||[]).length;
+    lex+=(Array.isArray(x.ex)?x.ex.length:0);
+    lhw+=(Array.isArray(x.hw)?x.hw.length:0);
   });
   // units / tests
   var unitArr = Array.isArray(U)?U:(U&&U.units)||keys(U).map(function(k){return U[k]});

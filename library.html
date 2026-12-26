@@ -95,7 +95,7 @@ a{color:inherit;text-decoration:none}
     {bg:"#f1f7e3",fg:"#3f6212",line:"#dbe8bd"},
     {bg:"#fde8f0",fg:"#831843",line:"#f7c3d8"}
   ];
-  var AREA_FIXED={home:0,essen:1,kleidung:2,verkehr:3,arbeit:4,einkaufen:5,gesundheit:6,essen_auswaerts:7,geld_post:8,behoerden:9,kinder:10,sicherheit:11,telefon_internet:12,zeit_weg:13,familie_gefuehle:14,freizeit:15,arbeit_wohnen:16,koerperpflege:17,reise:18};
+  var AREA_FIXED={home:0,essen:1,kleidung:2,verkehr:3,arbeit:4,leben:20,grundlagen:21,einkaufen:5,gesundheit:6,essen_auswaerts:7,geld_post:8,behoerden:9,kinder:10,sicherheit:11,telefon_internet:12,zeit_weg:13,familie_gefuehle:14,freizeit:15,arbeit_wohnen:16,koerperpflege:17,reise:18};
   function areaColor(slug){
     if(Object.prototype.hasOwnProperty.call(AREA_FIXED,slug)) return AREA_PALETTE[AREA_FIXED[slug]];
     var h=0, s=String(slug||"");
