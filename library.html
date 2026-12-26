@@ -69,6 +69,13 @@ a{color:inherit;text-decoration:none}
 <script>
 (function(){
   var state={index:null, area:null};
+  var AREA_COLORS=[{bg:"#e8efff",fg:"#1d4ed8",line:"#c7d8ff"},{bg:"#fff2e0",fg:"#b45309",line:"#fcd9a8"},{bg:"#f4e9ff",fg:"#7c3aed",line:"#e0cdfb"},{bg:"#e4f7f2",fg:"#0f766e",line:"#bde9df"},{bg:"#ffe9ee",fg:"#be123c",line:"#fbc6d3"},{bg:"#e8f8ec",fg:"#15803d",line:"#c2e8cd"}];
+  function areaColor(slug){
+    var list=(state.index&&state.index.areas)||[]; var i=-1;
+    for(var k=0;k<list.length;k++){ if(list[k].slug===slug){ i=k; break } }
+    if(i<0) i=0;
+    return AREA_COLORS[i%AREA_COLORS.length];
+  }
   function $(id){return document.getElementById(id)}
   function el(tag, cls, txt){var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e;}
   function audioUrl(p){
@@ -97,7 +104,9 @@ a{color:inherit;text-decoration:none}
       var link=document.createElement("a");
       link.href="#/"+a.slug;
       link.textContent=(a.title&&a.title.ar)||a.slug;
-      if(state.area && state.area.area===a.slug) link.className="on";
+      var col=areaColor(a.slug);
+      link.style.borderColor=col.line; link.style.background=col.bg; link.style.color=col.fg;
+      if(state.area && state.area.area===a.slug){ link.className="on"; link.style.background=col.fg; link.style.borderColor=col.fg; link.style.color="#fff"; }
       box.appendChild(link);
     });
   }
@@ -105,9 +114,14 @@ a{color:inherit;text-decoration:none}
     var box=$("body"); box.innerHTML="";
     var ar2=$("areas"); if(ar2) ar2.style.display="flex";
     if(!state.area){ box.appendChild(el("p","note","مفيش مجال بالاسم ده لسه.")); return; }
+    var acol=areaColor(state.area.area);
+    var head=el("div","card"); head.style.borderInlineStartWidth="4px"; head.style.borderInlineStartStyle="solid";
+    head.style.borderInlineStartColor=acol.fg; head.style.background=acol.bg; head.style.borderColor=acol.line;
+    var ht=el("h2",null,(function(){ var ls=(state.index.areas||[]); for(var k=0;k<ls.length;k++){ if(ls[k].slug===state.area.area) return (ls[k].title&&ls[k].title.ar)||ls[k].slug } return state.area.area })());
+    ht.style.color=acol.fg; ht.style.margin="0"; head.appendChild(ht); box.appendChild(head);
     (state.area.topics||[]).forEach(function(t){
       var card=el("section","topic");
-      card.appendChild(el("h2",null,t.title.de||""));
+      var th=el("h2",null,t.title.de||""); th.style.color=acol.fg; card.appendChild(th);
       var sub=el("p","sub",(t.title.ar||"")+" · "+(t.words||[]).length+" كلمة");
       card.appendChild(sub);
       var grid=el("div","words");
@@ -159,7 +173,9 @@ a{color:inherit;text-decoration:none}
         var topics=(ar.topics||[]);
         var words=topics.reduce(function(n,t){return n+((t.words||[]).length)},0);
         var card=el("section","topic");
-        card.appendChild(el("h2",null,(meta.title&&meta.title.ar)||ar.area||meta.slug));
+        var col=areaColor(meta.slug);
+        card.style.borderInlineStartWidth="4px"; card.style.borderInlineStartStyle="solid"; card.style.borderInlineStartColor=col.fg;
+        var hh=el("h2",null,(meta.title&&meta.title.ar)||ar.area||meta.slug); hh.style.color=col.fg; card.appendChild(hh);
         card.appendChild(el("p","sub",topics.length+" موضوع · "+words+" كلمة"));
         var list=el("div","words");
         topics.forEach(function(t){
