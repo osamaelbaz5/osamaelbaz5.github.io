@@ -33,6 +33,7 @@
             a.textContent = "تواصل";
             a.setAttribute("data-chat-pill", "1");
             nav.appendChild(a);
+            if (!nav.querySelector("[data-ask-pill]")) { var q = document.createElement("a"); q.href = "./ask.html"; q.textContent = "اسأل"; q.setAttribute("data-ask-pill", "1"); nav.appendChild(q); }
         }
         function fab() {
             if (document.querySelector(".chat-fab")) return;
